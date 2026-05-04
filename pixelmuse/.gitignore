@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+target/
+*.lock
+!pnpm-lock.yaml
+.DS_Store
+Thumbs.db
+apps/desktop/src-tauri/target/
+services/inference/.venv/
+__pycache__/
+*.pyc
