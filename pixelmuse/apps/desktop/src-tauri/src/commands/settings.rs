@@ -1,4 +1,4 @@
-use tauri::State;
+use tauri::{Manager, State};
 use tauri_plugin_store::StoreExt;
 
 #[tauri::command]

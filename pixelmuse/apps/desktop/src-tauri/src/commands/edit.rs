@@ -3,9 +3,9 @@ use crate::{
     providers,
     router::policy,
 };
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use sqlx::SqlitePool;
-use tauri::State;
+use tauri::{Manager, State};
 use uuid::Uuid;
 
 #[derive(Debug, Serialize)]

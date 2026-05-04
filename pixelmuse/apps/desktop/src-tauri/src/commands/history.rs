@@ -1,6 +1,7 @@
 use crate::db::models::Version;
 use serde::{Deserialize, Serialize};
 use sqlx::SqlitePool;
+use std::collections::HashMap;
 use tauri::State;
 use uuid::Uuid;
 
@@ -14,21 +15,6 @@ pub struct VersionNode {
     pub provider: String,
     pub created_at: i64,
     pub children: Vec<VersionNode>,
-}
-
-impl VersionNode {
-    fn from_version(v: Version) -> Self {
-        Self {
-            id: v.id,
-            project_id: v.project_id,
-            parent_version_id: v.parent_version_id,
-            prompt: v.prompt,
-            image_path: v.image_path,
-            provider: v.provider,
-            created_at: v.created_at,
-            children: vec![],
-        }
-    }
 }
 
 #[tauri::command]
@@ -75,51 +61,43 @@ pub async fn get_version_tree(
     Ok(build_tree(versions))
 }
 
-fn find_node_mut<'a>(nodes: &'a mut Vec<VersionNode>, id: &str) -> Option<&'a mut VersionNode> {
-    for i in 0..nodes.len() {
-        if nodes[i].id == id {
-            return Some(&mut nodes[i]);
-        }
-        if let Some(found) = find_node_mut(&mut nodes[i].children, id) {
-            return Some(found);
-        }
-    }
-    None
-}
-
+/// Build the version tree using a HashMap to avoid recursive mutable borrowing.
 fn build_tree(versions: Vec<Version>) -> Vec<VersionNode> {
-    let mut nodes: Vec<VersionNode> = versions.into_iter().map(VersionNode::from_version).collect();
-    let mut roots: Vec<VersionNode> = vec![];
-
-    // Separate roots (nodes with no parent or whose parent isn't in set)
-    let ids: std::collections::HashSet<String> = nodes.iter().map(|n| n.id.clone()).collect();
-    let mut remaining: Vec<VersionNode> = vec![];
-    for node in nodes.drain(..) {
-        if node.parent_version_id.as_ref().map_or(true, |p| !ids.contains(p)) {
-            roots.push(node);
-        } else {
-            remaining.push(node);
-        }
+    // Build a map: parent_id → [child_versions]
+    let mut children_map: HashMap<Option<String>, Vec<Version>> = HashMap::new();
+    for v in versions {
+        children_map.entry(v.parent_version_id.clone()).or_default().push(v);
     }
 
-    // Attach children iteratively until no more can be placed
-    let mut changed = true;
-    while changed && !remaining.is_empty() {
-        changed = false;
-        let mut still_remaining: Vec<VersionNode> = vec![];
-        for node in remaining.drain(..) {
-            let pid = node.parent_version_id.clone().unwrap();
-            if let Some(parent) = find_node_mut(&mut roots, &pid) {
-                parent.children.push(node);
-                changed = true;
-            } else {
-                still_remaining.push(node);
-            }
+    fn build_node(
+        version: Version,
+        children_map: &mut HashMap<Option<String>, Vec<Version>>,
+    ) -> VersionNode {
+        let id = version.id.clone();
+        let mut node = VersionNode {
+            id: version.id,
+            project_id: version.project_id,
+            parent_version_id: version.parent_version_id,
+            prompt: version.prompt,
+            image_path: version.image_path,
+            provider: version.provider,
+            created_at: version.created_at,
+            children: vec![],
+        };
+        if let Some(child_versions) = children_map.remove(&Some(id)) {
+            node.children = child_versions
+                .into_iter()
+                .map(|v| build_node(v, children_map))
+                .collect();
         }
-        remaining = still_remaining;
+        node
     }
-    roots.extend(remaining); // orphans go to root level
+
+    let roots = children_map.remove(&None).unwrap_or_default();
     roots
+        .into_iter()
+        .map(|v| build_node(v, &mut children_map))
+        .collect()
 }
 
 fn unix_now() -> i64 {
