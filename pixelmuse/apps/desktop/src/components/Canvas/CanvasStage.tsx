@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react'
 import { Stage, Layer, Image as KonvaImage } from 'react-konva'
 import { useTranslation } from 'react-i18next'
-import { ImageIcon } from 'lucide-react'
+import { ImageIcon, FolderOpenIcon } from 'lucide-react'
 import { useProjectStore } from '../../stores/projectStore'
 
 interface StageSize {
@@ -17,8 +17,9 @@ interface Transform {
 
 export function CanvasStage() {
   const { t } = useTranslation()
-  const { currentImageDataUrl } = useProjectStore()
+  const { currentImageDataUrl, setCurrentImage } = useProjectStore()
   const containerRef = useRef<HTMLDivElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [size, setSize] = useState<StageSize>({ width: 800, height: 600 })
   const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, scale: 1 })
   const [image, setImage] = useState<HTMLImageElement | null>(null)
@@ -100,21 +101,62 @@ export function CanvasStage() {
     isPanning.current = false
   }
 
+  function loadFileAsDataUrl(file: File) {
+    const reader = new FileReader()
+    reader.onload = (ev) => {
+      const dataUrl = ev.target?.result as string
+      if (dataUrl) setCurrentImage(file.name, dataUrl)
+    }
+    reader.readAsDataURL(file)
+  }
+
+  function handleFileInput(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    loadFileAsDataUrl(file)
+    e.target.value = ''
+  }
+
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault()
+    const file = e.dataTransfer.files[0]
+    if (!file) return
+    loadFileAsDataUrl(file)
+  }
+
   return (
     <div
       ref={containerRef}
-      className="flex-1 relative overflow-hidden bg-[#0f1117] select-none"
+      className="w-full h-full relative overflow-hidden bg-[#0f1117] select-none"
       style={{ cursor: isPanning.current ? 'grabbing' : 'default' }}
       onWheel={handleWheel}
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
+      onDrop={handleDrop}
+      onDragOver={(e) => e.preventDefault()}
     >
+      {/* Hidden file input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"
+        className="hidden"
+        onChange={handleFileInput}
+      />
+
       {!image ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground gap-3">
-          <ImageIcon size={48} className="opacity-20" />
-          <span className="text-sm opacity-60">{t('canvas.dropImage')}</span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+          <ImageIcon size={56} className="text-white opacity-15" />
+          <p className="text-sm text-white/40">{t('canvas.dropImage')}</p>
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            className="flex items-center gap-2 text-sm font-medium bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg px-4 py-2 text-white transition-colors"
+          >
+            <FolderOpenIcon size={15} />
+            {t('canvas.openFile')}
+          </button>
         </div>
       ) : (
         <Stage width={size.width} height={size.height}>

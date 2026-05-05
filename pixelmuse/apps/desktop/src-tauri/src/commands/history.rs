@@ -6,6 +6,7 @@ use tauri::State;
 use uuid::Uuid;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
+#[serde(rename_all = "camelCase")]
 pub struct VersionNode {
     pub id: String,
     pub project_id: String,

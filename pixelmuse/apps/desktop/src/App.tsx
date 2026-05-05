@@ -44,7 +44,7 @@ export default function App() {
     async function setup() {
       try {
         const { listen } = await import('@tauri-apps/api/event')
-        unlisten = await listen<{ paths: string[] }>('tauri://file-drop', (event) => {
+        unlisten = await listen<{ paths: string[] }>('tauri://drag-drop', (event) => {
           const paths = event.payload.paths ?? (event.payload as unknown as string[])
           const first = Array.isArray(paths) ? paths[0] : paths
           if (first && /\.(png|jpg|jpeg|webp|gif|bmp)$/i.test(first)) {

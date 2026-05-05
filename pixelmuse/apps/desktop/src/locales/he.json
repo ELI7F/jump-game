@@ -21,7 +21,8 @@
   "canvas": {
     "fitWindow": "התאם לחלון",
     "zoom": "זום",
-    "dropImage": "גרור תמונה לכאן",
+    "dropImage": "גרור תמונה לכאן או",
+    "openFile": "פתח קובץ תמונה",
     "noImage": "לא נטענה תמונה",
     "version": "גרסה"
   },

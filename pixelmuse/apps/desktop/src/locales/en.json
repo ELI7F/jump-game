@@ -21,7 +21,8 @@
   "canvas": {
     "fitWindow": "Fit to window",
     "zoom": "Zoom",
-    "dropImage": "Drop an image here",
+    "dropImage": "Drop an image here or",
+    "openFile": "Open image file",
     "noImage": "No image loaded",
     "version": "Version"
   },

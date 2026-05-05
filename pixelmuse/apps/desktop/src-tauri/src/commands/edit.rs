@@ -9,6 +9,7 @@ use tauri::{Manager, State};
 use uuid::Uuid;
 
 #[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct EditResult {
     pub version: Version,
     pub image_b64: String,
