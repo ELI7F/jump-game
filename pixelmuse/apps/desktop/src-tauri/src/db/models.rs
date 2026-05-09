@@ -6,6 +6,7 @@ pub struct Project {
     pub id: String,
     pub name: String,
     pub created_at: i64,
+    pub thumbnail_path: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]

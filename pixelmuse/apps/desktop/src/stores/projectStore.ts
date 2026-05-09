@@ -4,6 +4,7 @@ export interface Project {
   id: string
   name: string
   createdAt: number
+  thumbnailPath?: string | null
 }
 
 export interface Version {
