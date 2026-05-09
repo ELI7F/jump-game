@@ -1,0 +1,98 @@
+{
+  "app": {
+    "title": "PixelMuse",
+    "tagline": "AI-powered image editor"
+  },
+  "toolbar": {
+    "privacy": "Privacy",
+    "quality": "Quality",
+    "auto": "Auto",
+    "mode": "Mode",
+    "language": "Language",
+    "settings": "Settings"
+  },
+  "library": {
+    "title": "Projects",
+    "newProject": "New Project",
+    "noProjects": "No projects yet",
+    "dropHint": "Drop an image to start",
+    "untitled": "Untitled"
+  },
+  "canvas": {
+    "fitWindow": "Fit to window",
+    "zoom": "Zoom",
+    "dropImage": "Drop an image here or",
+    "openFile": "Open image file",
+    "noImage": "No image loaded",
+    "version": "Version"
+  },
+  "chat": {
+    "placeholder": "Describe what you want to do...",
+    "send": "Send",
+    "addApiKey": "Add API key to start editing",
+    "addApiKeyHint": "Go to Settings and add your Gemini API key.",
+    "provider": "Provider",
+    "latency": "{{ms}}ms",
+    "cancel": "Cancel",
+    "thinking": "Thinking...",
+    "error": "Something went wrong. Please try again.",
+    "noImage": "Please load an image first."
+  },
+  "timeline": {
+    "title": "History",
+    "root": "Original",
+    "current": "Current",
+    "branch": "Branch"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "apiKeys": "API Keys",
+    "privacy": "Privacy",
+    "geminiKey": "Gemini API Key",
+    "replicateKey": "Replicate API Token",
+    "openaiKey": "OpenAI API Key",
+    "keyPlaceholder": "Paste your key here...",
+    "save": "Save",
+    "saved": "Saved!",
+    "routingMode": "Routing Mode",
+    "privacyMode": "Privacy (local only)",
+    "qualityMode": "Quality (cloud)",
+    "autoMode": "Auto (smart routing)",
+    "wipeData": "Wipe All Local Data",
+    "wipeConfirm": "This will delete all projects and versions. Are you sure?",
+    "wipeConfirmYes": "Yes, delete everything",
+    "wipeConfirmNo": "Cancel",
+    "telemetry": "Anonymous telemetry",
+    "telemetryHint": "Off by default. No images are ever sent."
+  },
+  "firstRun": {
+    "title": "Welcome to PixelMuse",
+    "subtitle": "AI-powered image editing, your way",
+    "privacyTitle": "Your privacy comes first",
+    "privacyBody": "In Privacy mode, your images never leave your machine — edits run on your local GPU.\n\nIn Quality mode, images are sent to Gemini for best results. You control which mode is active at all times.",
+    "getStarted": "Get started"
+  },
+  "export": {
+    "title": "Export",
+    "format": "Format",
+    "resolution": "Resolution",
+    "original": "Original",
+    "export": "Export",
+    "exporting": "Exporting..."
+  },
+  "brush": {
+    "title": "Magic Brush",
+    "size": "Brush size",
+    "clear": "Clear",
+    "apply": "Apply to selection",
+    "hint": "Paint over the area you want to edit"
+  },
+  "character": {
+    "title": "Character Lock",
+    "save": "Save character",
+    "hint": "Select a face to lock its identity across edits",
+    "locked": "Character locked",
+    "clear": "Clear lock"
+  }
+}
