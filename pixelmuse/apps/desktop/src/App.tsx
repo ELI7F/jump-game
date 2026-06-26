@@ -17,6 +17,7 @@ import { SettingsModal } from './components/Settings/SettingsModal'
 import { useSettingsStore, type RoutingMode } from './stores/settingsStore'
 import { setLanguage } from './lib/i18n'
 import { useProjectStore } from './stores/projectStore'
+import { setRoutingMode as setRoutingModeTauri } from './lib/tauri'
 
 const ROUTE_ICONS: Record<RoutingMode, React.ReactNode> = {
   privacy: <ShieldIcon size={13} />,
@@ -82,6 +83,7 @@ export default function App() {
     const order: RoutingMode[] = ['auto', 'privacy', 'quality']
     const next = order[(order.indexOf(routingMode) + 1) % order.length]
     setRoutingMode(next)
+    setRoutingModeTauri(next).catch(() => {})
   }
 
   return (

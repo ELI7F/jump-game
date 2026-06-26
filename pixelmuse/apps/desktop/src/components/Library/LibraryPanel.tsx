@@ -11,9 +11,14 @@ export function LibraryPanel() {
 
   useEffect(() => {
     listProjects()
-      .then(setProjects)
+      .then((ps) => {
+        setProjects(ps)
+        if (ps.length > 0 && !currentProjectId) {
+          setCurrentProject(ps[0].id)
+        }
+      })
       .catch(() => {})
-  }, [setProjects])
+  }, [setProjects, currentProjectId, setCurrentProject])
 
   async function handleNewProject() {
     try {

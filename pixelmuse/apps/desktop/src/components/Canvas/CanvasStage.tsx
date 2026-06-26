@@ -1,7 +1,7 @@
 import { useRef, useEffect, useState, useCallback } from 'react'
 import { Stage, Layer, Image as KonvaImage } from 'react-konva'
 import { useTranslation } from 'react-i18next'
-import { ImageIcon, FolderOpenIcon } from 'lucide-react'
+import { ImageIcon, FolderOpenIcon, DownloadIcon, MaximizeIcon, ZoomInIcon, ZoomOutIcon, RotateCcwIcon } from 'lucide-react'
 import { useProjectStore } from '../../stores/projectStore'
 
 interface StageSize {
@@ -124,6 +124,28 @@ export function CanvasStage() {
     loadFileAsDataUrl(file)
   }
 
+  function downloadImage() {
+    if (!currentImageDataUrl) return
+    const a = document.createElement('a')
+    a.href = currentImageDataUrl
+    a.download = `pixelmuse-${Date.now()}.png`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+  }
+
+  function resetZoom() {
+    if (image) fitImage(image, size)
+  }
+
+  function zoomIn() {
+    setTransform((t) => ({ ...t, scale: Math.min(t.scale * 1.3, 20) }))
+  }
+
+  function zoomOut() {
+    setTransform((t) => ({ ...t, scale: Math.max(t.scale / 1.3, 0.05) }))
+  }
+
   return (
     <div
       ref={containerRef}
@@ -172,9 +194,68 @@ export function CanvasStage() {
         </Stage>
       )}
 
+      {/* Canvas toolbar — shown when image is loaded */}
       {image && (
-        <div className="absolute bottom-3 end-3 bg-background/80 text-xs px-2 py-1 rounded border border-border text-muted-foreground backdrop-blur">
-          {Math.round(transform.scale * 100)}%
+        <div className="absolute top-3 start-1/2 -translate-x-1/2 flex items-center gap-1 bg-background/90 backdrop-blur border border-border rounded-xl px-2 py-1.5 shadow-lg">
+          {/* Load new image */}
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            title="טען תמונה חדשה"
+            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-accent px-2 py-1 rounded-lg transition-colors"
+          >
+            <FolderOpenIcon size={13} />
+            <span className="hidden sm:inline">פתח</span>
+          </button>
+
+          <div className="w-px h-4 bg-border mx-0.5" />
+
+          {/* Zoom out */}
+          <button
+            onClick={zoomOut}
+            title="הקטן"
+            className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors"
+          >
+            <ZoomOutIcon size={14} />
+          </button>
+
+          {/* Zoom % — click to reset */}
+          <button
+            onClick={resetZoom}
+            title="אפס זום"
+            className="text-xs text-foreground tabular-nums w-12 text-center hover:bg-accent rounded-lg py-1 transition-colors"
+          >
+            {Math.round(transform.scale * 100)}%
+          </button>
+
+          {/* Zoom in */}
+          <button
+            onClick={zoomIn}
+            title="הגדל"
+            className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors"
+          >
+            <ZoomInIcon size={14} />
+          </button>
+
+          {/* Fit to screen */}
+          <button
+            onClick={resetZoom}
+            title="התאם למסך"
+            className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg transition-colors"
+          >
+            <MaximizeIcon size={14} />
+          </button>
+
+          <div className="w-px h-4 bg-border mx-0.5" />
+
+          {/* Download */}
+          <button
+            onClick={downloadImage}
+            title="הורד תמונה"
+            className="flex items-center gap-1.5 text-xs font-medium bg-primary hover:bg-primary/90 text-primary-foreground px-3 py-1 rounded-lg transition-colors"
+          >
+            <DownloadIcon size={13} />
+            <span>הורד</span>
+          </button>
         </div>
       )}
     </div>

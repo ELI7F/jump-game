@@ -25,12 +25,17 @@ pub async fn edit_image(
     project_id: String,
     parent_version_id: Option<String>,
     mask_b64: Option<String>,
+    force_provider: Option<String>,
     pool: State<'_, SqlitePool>,
     app: tauri::AppHandle,
 ) -> Result<EditResult, String> {
     let start = std::time::Instant::now();
 
-    let provider_name = policy::decide(&app).await;
+    let provider_name = if let Some(p) = force_provider.filter(|s| !s.is_empty()) {
+        p
+    } else {
+        policy::decide(&app).await
+    };
     let result_b64 = providers::run_edit(
         &app,
         &provider_name,
@@ -39,7 +44,11 @@ pub async fn edit_image(
         mask_b64.as_deref(),
     )
     .await
-    .map_err(|e| e.to_string())?;
+    .map_err(|e| {
+        let msg = format!("{:#}", e);
+        tracing::error!("Provider '{}' error: {}", provider_name, msg);
+        msg
+    })?;
 
     let latency_ms = start.elapsed().as_millis() as u64;
 

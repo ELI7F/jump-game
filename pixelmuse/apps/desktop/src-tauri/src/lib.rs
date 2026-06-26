@@ -4,7 +4,7 @@ mod providers;
 mod router;
 mod sidecar;
 
-use commands::{edit::edit_image, history::*, project::*, settings::*};
+use commands::{edit::edit_image, export::{export_image, export_svg_laser}, history::*, project::*, settings::*};
 use sidecar::SidecarState;
 use tauri::Manager;
 
@@ -50,6 +50,8 @@ pub fn run() {
             add_version,
             get_version_tree,
             edit_image,
+            export_image,
+            export_svg_laser,
             set_api_key,
             get_api_key,
             set_routing_mode,

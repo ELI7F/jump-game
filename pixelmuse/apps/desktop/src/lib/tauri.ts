@@ -46,13 +46,14 @@ export async function getVersionTree(projectId: string): Promise<VersionNode[]> 
   return invoke<VersionNode[]>('get_version_tree', { projectId })
 }
 
-export async function editImage(req: EditRequest): Promise<EditResult> {
+export async function editImage(req: EditRequest & { provider?: string }): Promise<EditResult> {
   return invoke<EditResult>('edit_image', {
     prompt: req.prompt,
     imageB64: req.imageB64,
     projectId: req.projectId,
     parentVersionId: req.parentVersionId,
     maskB64: req.maskB64 ?? null,
+    forceProvider: req.provider ?? null,
   })
 }
 
