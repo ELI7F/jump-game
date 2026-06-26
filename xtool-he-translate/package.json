@@ -1,0 +1,13 @@
+{
+  "name": "xtool-he-translate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hebrew translation injector for xTool Studio (Electron) via Chrome DevTools Protocol",
+  "main": "inject.js",
+  "scripts": {
+    "inject": "node inject.js"
+  },
+  "dependencies": {
+    "chrome-remote-interface": "^0.33.3"
+  }
+}
