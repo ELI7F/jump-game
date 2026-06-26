@@ -1,0 +1,29 @@
+# ===== Dependencies =====
+node_modules/
+
+# ===== Logs =====
+*.log
+debug.log
+
+# ===== Build / generated output =====
+dist/
+build/
+out/
+.next/
+target/
+
+# Tauri generated files
+**/src-tauri/gen/
+
+# ===== Editor / OS =====
+.DS_Store
+Thumbs.db
+*.swp
+
+# ===== Claude internal =====
+.claude/worktrees/
+
+# ===== Env / secrets =====
+.env
+.env.local
+*.local
