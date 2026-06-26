@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>xTool F2 Ultra – מטריצת צבעים v3 | נירוסטה 304</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0d0d; color: #eee; }
+
+.header { background: #161616; border-bottom: 1px solid #2a2a2a; padding: 16px 24px; text-align: center; }
+.header h1 { font-size: 20px; color: #fff; }
+.header p  { font-size: 12px; color: #666; margin-top: 4px; }
+
+.panel { padding: 20px 24px 40px; max-width: 1050px; margin: 0 auto; }
+
+.params-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px;
+}
+.param span   { color: #888; font-size: 12px; }
+.param strong { color: #4fc3f7; font-size: 13px; }
+.param.hi strong { color: #a5d6a7; font-size: 14px; }
+
+.source-note {
+  text-align: center; font-size: 11px; color: #666; margin-bottom: 16px;
+  background: #111; border-radius: 4px; padding: 6px;
+}
+.source-note strong { color: #a5d6a7; }
+
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+button { padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; }
+button:hover { opacity: .82; }
+.btn-r { background: #c62828; color: #fff; }
+.btn-g { background: #2e7d32; color: #fff; }
+.btn-b { background: #1565c0; color: #fff; }
+
+.tbl-wrap { overflow-x: auto; }
+table.mx { border-collapse: collapse; margin: 0 auto; font-size: 11px; }
+table.mx th {
+  background: #1a1a1a; color: #aaa; padding: 6px 10px;
+  text-align: center; font-weight: 600; font-size: 11px; white-space: nowrap;
+}
+table.mx th.spd { color: #e57373; }
+table.mx th.frq { color: #a5d6a7; }
+table.mx td {
+  width: 72px; height: 62px; border: 1px solid #111;
+  text-align: center; vertical-align: middle; cursor: pointer;
+  transition: transform .15s;
+}
+table.mx td:hover { transform: scale(1.12); z-index: 10; outline: 2px solid #fff; }
+table.mx td .cc {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 100%; gap: 2px; padding: 3px;
+}
+.cn { font-size: 10.5px; font-weight: bold; line-height: 1.2; }
+.cp { font-size: 8px; opacity: .7; }
+
+.note {
+  margin-top: 20px; background: #1a1200; border-right: 3px solid #f9a825;
+  border-radius: 4px; padding: 10px 14px; font-size: 12px; color: #bbb; line-height: 1.8;
+}
+.note strong { color: #f9a825; }
+
+#tip {
+  position: fixed; background: #1e1e1e; border: 1px solid #444;
+  border-radius: 8px; padding: 12px 15px; font-size: 12px;
+  pointer-events: none; z-index: 999; display: none; line-height: 1.9; min-width: 210px;
+}
+#tip strong { color: #a5d6a7; font-size: 13px; display: block; margin-bottom: 4px; }
+#tip .tr { display: flex; justify-content: space-between; gap: 16px; }
+#tip .tk { color: #888; }
+#tip .tv { color: #fff; font-weight: bold; }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .btns, #tip { display: none !important; }
+  table.mx th { background: #f0f0f0; color: #333; }
+  .note { background: #fffde7; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>xTool F2 Ultra — מטריצת צבעים v3</h1>
+  <p>נירוסטה 304 | פרמטרים ישירות מתמונת xTool הסינית הרשמית | 脉宽80ns 功率14% 密度5000</p>
+</div>
+
+<div class="panel">
+
+  <div class="params-bar">
+    <div class="param hi"><span>Pulse Width </span><strong>80 ns</strong></div>
+    <div class="param hi"><span>עוצמה (קבוע) </span><strong>14%</strong></div>
+    <div class="param hi"><span>Lines/cm </span><strong>5000</strong></div>
+    <div class="param"><span>Passes </span><strong>1</strong></div>
+    <div class="param"><span>Fill </span><strong>Jarvis</strong></div>
+  </div>
+
+  <div class="source-note">
+    <strong>מקור מאומת:</strong> תמונת xTool רשמית (סינית) — 脉宽80ns · 功率14% · 密度5000
+    &nbsp;|&nbsp; ציר X = מהירות (mm/s) · ציר Y = Frequency (kHz)
+  </div>
+
+  <div class="btns">
+    <button class="btn-r" onclick="exportSVG()">⬇ ייצא SVG ללייזר</button>
+    <button class="btn-g" onclick="exportCSV()">⬇ ייצא CSV</button>
+    <button class="btn-b" onclick="window.print()">🖨 הדפס</button>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="mx" id="mx-table"></table>
+  </div>
+
+  <div class="note">
+    <strong>הגדרות ב-xTool Studio:</strong><br>
+    Pulse Width = <strong>80 ns</strong> · עוצמה = <strong>14%</strong> · Lines/cm = <strong>5000</strong> · Passes = 1<br>
+    כל <strong>עמודה</strong> = Layer נפרד עם מהירות שונה · כל <strong>שורה</strong> = Frequency שונה<br>
+    <strong>גודל תא מינימלי:</strong> 10×10 מ"מ · שטח מלא: ~120×120 מ"מ (נכנס בנוחות)<br>
+    <strong>גימור פוליש:</strong> עלה ל-15% עוצמה &nbsp;|&nbsp; <strong>גימור מירור:</strong> עלה ל-16% עוצמה
+  </div>
+
+</div>
+
+<div id="tip"></div>
+
+<script>
+// ── Axes from xTool official Chinese image ──
+// X axis = Speed (mm/s), Y axis = Frequency (kHz)
+// Power fixed = 14%, PW fixed = 80ns, Lines/cm = 5000
+
+const SPEEDS = [200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200];
+const FREQS  = [1200, 1100, 1000, 900, 800, 700, 600, 500, 400, 300, 200]; // top→bottom
+
+const POWER = 14;
+const PW    = 80;
+
+// Color model based on the actual image:
+// Low freq + low speed  = dark (black/brown)
+// Low freq + high speed = grey/beige
+// Mid freq + mid speed  = vibrant colors (purple, blue, cyan, pink)
+// High freq + high speed = gold/yellow/orange
+// The "energy" axis: power/speed * freq_modifier
+function getCell(spd, freq) {
+  // energy per mm decreases with speed
+  const eMm = (POWER / spd) * 1000;
+
+  // frequency shapes the oxide layer differently at 80ns:
+  // high freq (>800): thin layer → gold/yellow range
+  // mid freq (400-800): resonance range → vivid colors
+  // low freq (<400): thick layer → dark colors
+  let freqShift;
+  if (freq >= 1100)     freqShift = -0.55;
+  else if (freq >= 900) freqShift = -0.35;
+  else if (freq >= 700) freqShift =  0.0;
+  else if (freq >= 500) freqShift =  0.3;
+  else if (freq >= 350) freqShift =  0.55;
+  else                  freqShift =  0.8;
+
+  const e = eMm * (1 + freqShift);
+
+  // Map energy to color — calibrated to actual image
+  if (e < 8)   return ['לא נראה',      '#181818', '#444'];
+  if (e < 11)  return ['זהב',           '#FFD600', '#111'];
+  if (e < 14)  return ['כתום-זהב',     '#FF8F00', '#111'];
+  if (e < 17)  return ['כתום',          '#F4511E', '#eee'];
+  if (e < 21)  return ['ורוד-כתום',    '#E91E8C', '#eee'];
+  if (e < 26)  return ['ורוד',          '#C2185B', '#eee'];
+  if (e < 32)  return ['סגול-ורוד',    '#9C27B0', '#eee'];
+  if (e < 39)  return ['סגול',          '#6A1B9A', '#eee'];
+  if (e < 47)  return ['כחול-סגול',    '#3949AB', '#eee'];
+  if (e < 57)  return ['כחול',          '#1565C0', '#eee'];
+  if (e < 68)  return ['ציאן-כחול',    '#0277BD', '#eee'];
+  if (e < 82)  return ['ציאן',          '#00838F', '#eee'];
+  if (e < 98)  return ['ירוק-ציאן',    '#00695C', '#eee'];
+  if (e < 118) return ['ירוק',          '#2E7D32', '#eee'];
+  if (e < 142) return ['אפור-ירוק',   '#455A64', '#eee'];
+  if (e < 170) return ['אפור',          '#546E7A', '#eee'];
+  if (e < 204) return ['חום',           '#4E342E', '#eee'];
+               return ['שחור',          '#1a1a1a', '#eee'];
+}
+
+function buildMatrix() {
+  const t = document.getElementById('mx-table');
+  const thead = t.createTHead();
+  const hr = thead.insertRow();
+
+  // corner
+  let th = document.createElement('th');
+  th.innerHTML = '<div style="font-size:10px;line-height:1.5">Freq (kHz)<br><span style="color:#e57373">מהירות →</span></div>';
+  th.style.minWidth = '72px';
+  hr.appendChild(th);
+
+  SPEEDS.forEach(s => {
+    th = document.createElement('th');
+    th.className = 'spd';
+    th.textContent = s;
+    hr.appendChild(th);
+  });
+
+  const tb = t.createTBody();
+  FREQS.forEach(freq => {
+    const row = tb.insertRow();
+    const fth = document.createElement('th');
+    fth.className = 'frq';
+    fth.textContent = freq;
+    row.appendChild(fth);
+
+    SPEEDS.forEach(spd => {
+      const [name, bg, fg] = getCell(spd, freq);
+      const td = row.insertCell();
+      td.style.background = bg;
+      td.dataset.spd = spd; td.dataset.freq = freq; td.dataset.name = name;
+      td.innerHTML = `<div class="cc" style="color:${fg}">
+        <div class="cn">${name}</div>
+        <div class="cp">${freq}kHz · ${spd}</div>
+      </div>`;
+      td.addEventListener('mouseenter', showTip);
+      td.addEventListener('mouseleave', hideTip);
+      td.addEventListener('mousemove',  moveTip);
+    });
+  });
+}
+
+const tipEl = document.getElementById('tip');
+function showTip(e) {
+  const d = e.currentTarget.dataset;
+  tipEl.innerHTML = `<strong>${d.name}</strong>
+    <div class="tr"><span class="tk">Frequency</span><span class="tv">${d.freq} kHz</span></div>
+    <div class="tr"><span class="tk">מהירות</span><span class="tv">${d.spd} mm/s</span></div>
+    <div class="tr"><span class="tk">Pulse Width</span><span class="tv">${PW} ns</span></div>
+    <div class="tr"><span class="tk">עוצמה</span><span class="tv">${POWER}%</span></div>
+    <div class="tr"><span class="tk">Lines/cm</span><span class="tv">5000</span></div>`;
+  tipEl.style.display = 'block'; moveTip(e);
+}
+function moveTip(e) {
+  tipEl.style.left = (e.clientX + 16) + 'px';
+  tipEl.style.top  = (e.clientY - 8)  + 'px';
+}
+function hideTip() { tipEl.style.display = 'none'; }
+
+const LATIN = {
+  'לא נראה':'Empty','זהב':'Gold','כתום-זהב':'Org-Gold','כתום':'Orange',
+  'ורוד-כתום':'Org-Pink','ורוד':'Pink','סגול-ורוד':'Prp-Pink',
+  'סגול':'Purple','כחול-סגול':'Bl-Prp','כחול':'Blue',
+  'ציאן-כחול':'Cy-Blue','ציאן':'Cyan','ירוק-ציאן':'Grn-Cy',
+  'ירוק':'Green','אפור-ירוק':'Gry-Grn','אפור':'Grey','חום':'Brown','שחור':'Black'
+};
+
+function exportSVG() {
+  const CELL = 46, GAP = 2, STEP = CELL + GAP;
+  const LM = 56, TM = 48;
+  const W = LM + SPEEDS.length * STEP + 10;
+  const H = TM + FREQS.length * STEP + 20;
+
+  let s = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="#111"/>
+<text x="${W/2}" y="11" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Arial">xTool F2 Ultra | SS304 Color Matrix v3 | PW=80ns | Power=14% | Lines/cm=5000</text>
+<text x="${W/2}" y="21" text-anchor="middle" fill="#a5d6a7" font-size="6" font-family="Arial">Speed (mm/s) cols | Frequency (kHz) rows — Source: xTool official CN image</text>
+<text x="${W/2}" y="31" text-anchor="middle" fill="#aaa" font-size="5.5" font-family="Arial">Each column = separate layer. Change Speed per layer. Frequency changes per row.</text>
+`;
+
+  SPEEDS.forEach((spd, ci) => {
+    s += `<text x="${LM + ci*STEP + CELL/2}" y="${TM-7}" text-anchor="middle" fill="#ef9a9a" font-size="6.5" font-family="Arial" font-weight="bold">${spd}</text>\n`;
+  });
+
+  FREQS.forEach((freq, ri) => {
+    s += `<text x="${LM-3}" y="${TM + ri*STEP + CELL/2 + 2}" text-anchor="end" fill="#a5d6a7" font-size="6.5" font-family="Arial">${freq}</text>\n`;
+    SPEEDS.forEach((spd, ci) => {
+      const [name, bg] = getCell(spd, freq);
+      const label = LATIN[name] || name;
+      const x = LM + ci*STEP, y = TM + ri*STEP;
+      s += `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" fill="${bg}" rx="2"/>\n`;
+      s += `<text x="${x+CELL/2}" y="${y+CELL/2-2}" text-anchor="middle" fill="white" font-size="5" font-family="Arial" font-weight="bold">${label}</text>\n`;
+      s += `<text x="${x+CELL/2}" y="${y+CELL/2+6}" text-anchor="middle" fill="white" font-size="3.8" font-family="Arial" opacity="0.65">${freq}k·${spd}</text>\n`;
+    });
+  });
+
+  s += `</svg>`;
+  dl(s, 'f2ultra_color_matrix_v3_ss304.svg', 'image/svg+xml');
+}
+
+function exportCSV() {
+  let csv = `PW=80ns | Power=14% | Lines/cm=5000\nFreq(kHz)`;
+  SPEEDS.forEach(s => csv += `,${s}mm/s`);
+  csv += '\n';
+  FREQS.forEach(freq => {
+    csv += freq;
+    SPEEDS.forEach(spd => { const [n] = getCell(spd, freq); csv += `,${n}`; });
+    csv += '\n';
+  });
+  dl('﻿' + csv, 'f2ultra_color_matrix_v3.csv', 'text/csv;charset=utf-8');
+}
+
+function dl(content, filename, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = filename; a.click();
+}
+
+buildMatrix();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- שין-להבה (flame Shin) v3 - אותה צורת להבה X3 (אמצע + 2 צדדים מוטים). לחיתוך/חריטה. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="55mm" height="72.5mm" viewBox="0 0 220 290">
+  <defs>
+    <path id="fl" d="M88 256 C82 210 82 168 86 144 C90 108 100 78 105 66
+                     C108 58 110 52 110 48 C111 53 112 60 115 70
+                     C122 96 132 140 134 168 C138 212 134 234 132 256
+                     C116 263 104 263 88 256 Z"/>
+  </defs>
+  <g fill="#000000">
+    <!-- בסיס מאחד -->
+    <path d="M58 246 C58 240 64 236 72 236 H148 C156 236 162 244 162 252
+             C162 262 154 268 144 268 H76 C66 268 58 258 58 246 Z"/>
+    <!-- 3 הלהבות -->
+    <use href="#fl" transform="translate(74 258) scale(0.78) rotate(-14) translate(-110 -258)"/>
+    <use href="#fl" transform="translate(110 258) translate(-110 -258)"/>
+    <use href="#fl" transform="translate(146 258) scale(0.84) rotate(13) translate(-110 -258)"/>
+  </g>
+</svg>

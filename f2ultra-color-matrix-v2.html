@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>xTool F2 Ultra – מטריצת צבעים v2 | נירוסטה 304</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0d0d; color: #eee; }
+
+.header { background: #161616; border-bottom: 1px solid #2a2a2a; padding: 16px 24px; text-align: center; }
+.header h1 { font-size: 20px; color: #fff; }
+.header p  { font-size: 12px; color: #777; margin-top: 4px; }
+
+.panel { padding: 20px 24px 40px; max-width: 960px; margin: 0 auto; }
+
+.params-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 16px;
+}
+.param span  { color: #888; font-size: 12px; }
+.param strong { color: #4fc3f7; font-size: 13px; }
+
+.source-note {
+  text-align: center; font-size: 11px; color: #555; margin-bottom: 16px;
+}
+.source-note strong { color: #888; }
+
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+button { padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; }
+button:hover { opacity: .82; }
+.btn-r { background: #c62828; color: #fff; }
+.btn-g { background: #2e7d32; color: #fff; }
+.btn-b { background: #1565c0; color: #fff; }
+
+.tbl-wrap { overflow-x: auto; }
+table.mx { border-collapse: collapse; margin: 0 auto; font-size: 11px; }
+table.mx th {
+  background: #1a1a1a; color: #aaa; padding: 6px 10px;
+  text-align: center; font-weight: 600; font-size: 11px; white-space: nowrap;
+}
+table.mx th.pw  { color: #e57373; }
+table.mx th.spd { color: #4fc3f7; }
+table.mx td {
+  width: 76px; height: 64px; border: 1px solid #111;
+  text-align: center; vertical-align: middle; cursor: pointer;
+  transition: transform .15s; position: relative;
+}
+table.mx td:hover { transform: scale(1.12); z-index: 10; outline: 2px solid #fff; }
+table.mx td .cc {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 100%; gap: 2px; padding: 3px;
+}
+.cn { font-size: 10.5px; font-weight: bold; line-height: 1.2; }
+.cp { font-size: 8.5px; opacity: .72; }
+
+.note {
+  margin-top: 20px; background: #1a1200; border-right: 3px solid #f9a825;
+  border-radius: 4px; padding: 10px 14px; font-size: 12px; color: #bbb; line-height: 1.8;
+}
+.note strong { color: #f9a825; }
+
+#tip {
+  position: fixed; background: #1e1e1e; border: 1px solid #444;
+  border-radius: 8px; padding: 12px 15px; font-size: 12px;
+  pointer-events: none; z-index: 999; display: none; line-height: 1.9; min-width: 200px;
+}
+#tip strong { color: #4fc3f7; font-size: 13px; display: block; margin-bottom: 4px; }
+#tip .tr { display: flex; justify-content: space-between; gap: 16px; }
+#tip .tk { color: #888; }
+#tip .tv { color: #fff; font-weight: bold; }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .btns, #tip { display: none !important; }
+  table.mx th { background: #f0f0f0; color: #333; }
+  .note { background: #fffde7; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>xTool F2 Ultra — מטריצת צבעים v2</h1>
+  <p>נירוסטה 304 | טווחים מאומתים מתמונות רשמיות של xTool</p>
+</div>
+
+<div class="panel">
+
+  <div class="params-bar">
+    <div class="param"><span>Pulse Width </span><strong>2 ns</strong></div>
+    <div class="param"><span>Frequency </span><strong>1950 kHz</strong></div>
+    <div class="param"><span>Lines/cm </span><strong>5000</strong></div>
+    <div class="param"><span>Passes </span><strong>1</strong></div>
+    <div class="param"><span>Fill </span><strong>Jarvis</strong></div>
+    <div class="param"><span>גודל תא מינ׳ </span><strong>10×10 מ"מ</strong></div>
+  </div>
+
+  <div class="source-note">
+    <strong>טווחים מבוססים על מטריצת הרפרנס הרשמית של xTool</strong> — מהירות 200–900 mm/s · עוצמה 10–17%
+  </div>
+
+  <div class="btns">
+    <button class="btn-r" onclick="exportSVG()">⬇ ייצא SVG ללייזר</button>
+    <button class="btn-g" onclick="exportCSV()">⬇ ייצא CSV</button>
+    <button class="btn-b" onclick="window.print()">🖨 הדפס</button>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="mx" id="mx-table"></table>
+  </div>
+
+  <div class="note">
+    <strong>סדר חריטה ב-xTool Studio:</strong><br>
+    פרמטרים קבועים: PW=2ns · Freq=1950kHz · Lines/cm=5000 · Passes=1<br>
+    שנה רק עוצמה + מהירות לכל תא. גודל תא מינימלי 10×10מ"מ.<br>
+    <strong>פוקוס:</strong> מרכז משטח העבודה. הנח את הנירוסטה שטוח ונקי (ללא שמן/אצבעות).<br>
+    <strong>גימור פוליש:</strong> +1% עוצמה &nbsp;|&nbsp; <strong>גימור מירור:</strong> +2% עוצמה
+  </div>
+
+</div>
+
+<div id="tip"></div>
+
+<script>
+// ── Axes based on xTool official reference images ──
+const POWERS = [10, 11, 12, 13, 14, 15, 16, 17];
+const SPEEDS  = [900, 800, 700, 600, 500, 400, 300, 200];  // high→low (top→bottom)
+
+// Color model calibrated to xTool's official matrix photo
+// At 2ns/1950kHz, color is driven purely by energy = power/speed
+// Reference: top-right (low energy) = gold/yellow, bottom-left (high energy) = dark
+function getCell(pwr, spd) {
+  const e = (pwr / spd) * 10000;
+
+  if (e < 130)  return ['לא נראה',      '#181818', '#444'];
+  if (e < 155)  return ['זהב',           '#FFD600', '#111'];
+  if (e < 178)  return ['צהוב',          '#FFC107', '#111'];
+  if (e < 205)  return ['צהוב-כתום',    '#FF8F00', '#111'];
+  if (e < 235)  return ['כתום',          '#F4511E', '#eee'];
+  if (e < 268)  return ['ורוד-כתום',    '#C2185B', '#eee'];
+  if (e < 305)  return ['ורוד',          '#AD1457', '#eee'];
+  if (e < 348)  return ['סגול',          '#7B1FA2', '#eee'];
+  if (e < 397)  return ['כחול-סגול',    '#3949AB', '#eee'];
+  if (e < 453)  return ['כחול',          '#1565C0', '#eee'];
+  if (e < 517)  return ['ציאן-כחול',    '#00838F', '#eee'];
+  if (e < 590)  return ['ציאן',          '#00695C', '#eee'];
+  if (e < 673)  return ['ירוק-ציאן',    '#2E7D32', '#eee'];
+  if (e < 767)  return ['ירוק',          '#1B5E20', '#eee'];
+  if (e < 875)  return ['חום',           '#4E342E', '#eee'];
+                return ['שחור',          '#1a1a1a', '#eee'];
+}
+
+function buildMatrix() {
+  const t = document.getElementById('mx-table');
+  const thead = t.createTHead();
+  const hr = thead.insertRow();
+
+  let th = document.createElement('th');
+  th.innerHTML = '<div style="font-size:10px;line-height:1.5">מהירות<br><span style="color:#e57373">עוצמה →</span></div>';
+  th.style.minWidth = '68px';
+  hr.appendChild(th);
+
+  POWERS.forEach(p => {
+    th = document.createElement('th');
+    th.className = 'pw';
+    th.textContent = p + '%';
+    hr.appendChild(th);
+  });
+
+  const tb = t.createTBody();
+  SPEEDS.forEach(spd => {
+    const row = tb.insertRow();
+    const sth = document.createElement('th');
+    sth.className = 'spd';
+    sth.textContent = spd;
+    row.appendChild(sth);
+
+    POWERS.forEach(pwr => {
+      const [name, bg, fg] = getCell(pwr, spd);
+      const td = row.insertCell();
+      td.style.background = bg;
+      td.dataset.pwr = pwr; td.dataset.spd = spd; td.dataset.name = name;
+      td.innerHTML = `<div class="cc" style="color:${fg}">
+        <div class="cn">${name}</div>
+        <div class="cp">${pwr}% · ${spd}</div>
+      </div>`;
+      td.addEventListener('mouseenter', showTip);
+      td.addEventListener('mouseleave', hideTip);
+      td.addEventListener('mousemove',  moveTip);
+    });
+  });
+}
+
+const tipEl = document.getElementById('tip');
+function showTip(e) {
+  const d = e.currentTarget.dataset;
+  tipEl.innerHTML = `<strong>${d.name}</strong>
+    <div class="tr"><span class="tk">עוצמה</span><span class="tv">${d.pwr}%</span></div>
+    <div class="tr"><span class="tk">מהירות</span><span class="tv">${d.spd} mm/s</span></div>
+    <div class="tr"><span class="tk">Pulse Width</span><span class="tv">2 ns</span></div>
+    <div class="tr"><span class="tk">Frequency</span><span class="tv">1950 kHz</span></div>
+    <div class="tr"><span class="tk">Lines/cm</span><span class="tv">5000</span></div>`;
+  tipEl.style.display = 'block'; moveTip(e);
+}
+function moveTip(e) {
+  tipEl.style.left = (e.clientX + 16) + 'px';
+  tipEl.style.top  = (e.clientY - 8)  + 'px';
+}
+function hideTip() { tipEl.style.display = 'none'; }
+
+const LATIN = {
+  'לא נראה':'Empty', 'זהב':'Gold', 'צהוב':'Yellow',
+  'צהוב-כתום':'Yel-Org', 'כתום':'Orange', 'ורוד-כתום':'Org-Pink',
+  'ורוד':'Pink', 'סגול':'Purple', 'כחול-סגול':'Bl-Prp',
+  'כחול':'Blue', 'ציאן-כחול':'Cy-Blue', 'ציאן':'Cyan',
+  'ירוק-ציאן':'Grn-Cy', 'ירוק':'Green', 'חום':'Brown', 'שחור':'Black'
+};
+
+function exportSVG() {
+  const CELL = 50, GAP = 2, STEP = CELL + GAP;
+  const LM = 54, TM = 48;
+  const W = LM + POWERS.length * STEP + 10;
+  const H = TM + SPEEDS.length * STEP + 20;
+
+  let s = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="#111"/>
+<text x="${W/2}" y="11" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Arial">xTool F2 Ultra | SS304 Color Matrix v2 | PW=2ns | Freq=1950kHz | Lines/cm=5000</text>
+<text x="${W/2}" y="21" text-anchor="middle" fill="#aaa" font-size="6" font-family="Arial">Power (%) cols | Speed (mm/s) rows — Based on xTool official reference</text>
+`;
+
+  POWERS.forEach((p, ci) => {
+    s += `<text x="${LM + ci*STEP + CELL/2}" y="${TM-7}" text-anchor="middle" fill="#ef9a9a" font-size="7" font-family="Arial" font-weight="bold">${p}%</text>\n`;
+  });
+
+  SPEEDS.forEach((spd, ri) => {
+    s += `<text x="${LM-3}" y="${TM + ri*STEP + CELL/2 + 2}" text-anchor="end" fill="#81d4fa" font-size="6.5" font-family="Arial">${spd}</text>\n`;
+    POWERS.forEach((pwr, ci) => {
+      const [name, bg] = getCell(pwr, spd);
+      const label = LATIN[name] || name;
+      const x = LM + ci*STEP, y = TM + ri*STEP;
+      s += `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" fill="${bg}" rx="2"/>\n`;
+      s += `<text x="${x+CELL/2}" y="${y+CELL/2-3}" text-anchor="middle" fill="white" font-size="5.5" font-family="Arial" font-weight="bold">${label}</text>\n`;
+      s += `<text x="${x+CELL/2}" y="${y+CELL/2+6}" text-anchor="middle" fill="white" font-size="4" font-family="Arial" opacity="0.7">${pwr}% · ${spd}</text>\n`;
+    });
+  });
+
+  s += `</svg>`;
+  dl(s, 'f2ultra_color_matrix_v2_ss304.svg', 'image/svg+xml');
+}
+
+function exportCSV() {
+  let csv = 'PW=2ns | Freq=1950kHz | Lines/cm=5000\nSpeed';
+  POWERS.forEach(p => csv += `,${p}%`);
+  csv += '\n';
+  SPEEDS.forEach(spd => {
+    csv += spd;
+    POWERS.forEach(pwr => { const [n] = getCell(pwr, spd); csv += `,${n}`; });
+    csv += '\n';
+  });
+  dl('﻿' + csv, 'f2ultra_color_matrix_v2.csv', 'text/csv;charset=utf-8');
+}
+
+function dl(content, filename, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = filename; a.click();
+}
+
+buildMatrix();
+</script>
+</body>
+</html>

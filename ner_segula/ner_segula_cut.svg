@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- מעמד נר סגולה - צורות חיתוך ל-xTool P3. יחידות במ"מ (1 user unit = 1mm).
+     אדום (#FF0000) = קווי חיתוך. אפור = הערות בלבד (למחוק לפני חיתוך).
+     הוסף את הטקסט/חריטה על שכבה נפרדת ב-Illustrator. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="305mm" height="170mm" viewBox="0 0 305 170">
+
+  <!-- ====================== CUT LINES (RED) ====================== -->
+  <g id="cut" fill="none" stroke="#FF0000" stroke-width="0.3" stroke-linejoin="round">
+
+    <!-- שלט עומד 85x130, R8, לשונית 30x6 בתחתית -->
+    <path d="M 13 5 H 82 A 8 8 0 0 1 90 13 V 127 A 8 8 0 0 1 82 135
+             H 62.5 V 141 H 32.5 V 135 H 13 A 8 8 0 0 1 5 127
+             V 13 A 8 8 0 0 1 13 5 Z"/>
+
+    <!-- בסיס עליון (קרם) 200x75, R6 -->
+    <path d="M 106 5 H 294 A 6 6 0 0 1 300 11 V 74 A 6 6 0 0 1 294 80
+             H 106 A 6 6 0 0 1 100 74 V 11 A 6 6 0 0 1 106 5 Z"/>
+    <!-- חריץ ללשונית 30x3 -->
+    <rect x="220" y="20" width="30" height="3" rx="1"/>
+
+    <!-- בסיס תחתון (שחור) 200x75, R6 -->
+    <path d="M 106 90 H 294 A 6 6 0 0 1 300 96 V 159 A 6 6 0 0 1 294 165
+             H 106 A 6 6 0 0 1 100 159 V 96 A 6 6 0 0 1 106 90 Z"/>
+    <!-- חריץ מיושר (לבסיס דו-שכבתי 6mm; אם בסיס יחיד 6mm - חריץ אחד מספיק) -->
+    <rect x="220" y="105" width="30" height="3" rx="1"/>
+
+  </g>
+
+  <!-- ====================== הערות (אפור - למחוק) ====================== -->
+  <g id="labels" font-family="Arial, sans-serif" direction="rtl">
+    <!-- מיקום מחזיק קריסטל (לא לחיתוך) -->
+    <circle cx="150" cy="45" r="30" fill="none" stroke="#BBBBBB" stroke-width="0.3" stroke-dasharray="2 2"/>
+    <text x="150" y="46" text-anchor="middle" font-size="4" fill="#999">מחזיק קריסטל</text>
+
+    <text x="47" y="158" text-anchor="middle" font-size="5" fill="#888">שלט (קרם 3mm)</text>
+    <text x="47" y="150" text-anchor="middle" font-size="3.5" fill="#aaa">לשונית 6mm</text>
+    <text x="200" y="88" text-anchor="middle" font-size="5" fill="#888">בסיס עליון (קרם 3mm) · חריץ 30×3</text>
+    <text x="200" y="160" text-anchor="middle" font-size="5" fill="#888">בסיס תחתון (שחור 3mm)</text>
+
+    <text x="5" y="170" font-size="3.6" fill="#999">אדום = חיתוך · אפור = הערות (למחוק) · טקסט/חריטה: להוסיף ב-Illustrator · יחידות mm</text>
+  </g>
+
+</svg>
