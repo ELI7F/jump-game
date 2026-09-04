@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך: שבלונת מזמור לתודה – לייזר xTool P3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f0f13;
+    color: #e8e8e8;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── Header ── */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 60px 40px;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(233,69,96,0.15) 0%, transparent 70%);
+  }
+  .hero h1 {
+    font-size: 2.8em;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(233,69,96,0.8);
+    position: relative;
+  }
+  .hero .subtitle {
+    font-size: 1.2em;
+    color: #a8c8f0;
+    margin-top: 12px;
+    position: relative;
+  }
+  .hero .tags {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .tag {
+    background: rgba(233,69,96,0.2);
+    border: 1px solid #e94560;
+    color: #e94560;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+  /* ── Table of Contents ── */
+  .toc {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4e;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 40px;
+  }
+  .toc h2 { color: #a8c8f0; font-size: 1.1em; margin-bottom: 16px; }
+  .toc ol { padding-right: 20px; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: #e94560; text-decoration: none; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── Steps ── */
+  .step {
+    background: #16161f;
+    border: 1px solid #2a2a3e;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .step-header {
+    background: linear-gradient(90deg, #1a1a35, #1e1e3a);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 2px solid #e94560;
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    background: #e94560;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4em; font-weight: 900; color: #fff;
+    flex-shrink: 0;
+  }
+  .step-title { font-size: 1.4em; font-weight: 700; color: #fff; }
+  .step-body { padding: 28px; }
+
+  /* ── Visual Boxes ── */
+  .visual-box {
+    background: #0d0d18;
+    border: 1px solid #2a2a4e;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .visual-box svg { max-width: 100%; }
+  .visual-caption {
+    font-size: 0.85em;
+    color: #7a7a9a;
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  /* ── Info Cards ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+  .card {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4e;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .card-icon { font-size: 2em; margin-bottom: 8px; }
+  .card-title { font-weight: 700; color: #a8c8f0; font-size: 0.95em; margin-bottom: 6px; }
+  .card-val { font-size: 1.3em; font-weight: 900; color: #e94560; }
+  .card-sub { font-size: 0.8em; color: #7a7a9a; margin-top: 4px; }
+
+  /* ── Warning / Tip / Info boxes ── */
+  .warn, .tip, .info {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .warn { background: rgba(255,80,80,0.1); border-right: 4px solid #ff5050; }
+  .tip  { background: rgba(80,255,160,0.08); border-right: 4px solid #50ffa0; }
+  .info { background: rgba(80,160,255,0.1); border-right: 4px solid #50a0ff; }
+  .warn-icon, .tip-icon, .info-icon { font-size: 1.5em; flex-shrink: 0; }
+  .warn strong { color: #ff5050; }
+  .tip strong  { color: #50ffa0; }
+  .info strong { color: #50a0ff; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95em;
+  }
+  th {
+    background: #1a1a35;
+    color: #a8c8f0;
+    padding: 10px 14px;
+    text-align: right;
+    font-weight: 600;
+    border-bottom: 2px solid #e94560;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #2a2a3e;
+  }
+  tr:nth-child(even) td { background: #1a1a22; }
+  tr:hover td { background: #1e1e30; }
+  .val { color: #e94560; font-weight: 700; }
+
+  /* ── Code / Shortcut blocks ── */
+  .kbd {
+    display: inline-block;
+    background: #2a2a40;
+    border: 1px solid #3a3a5a;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-size: 0.9em;
+    color: #a8c8f0;
+  }
+  .step-list { padding-right: 20px; }
+  .step-list li { margin: 8px 0; }
+  .step-list li::marker { color: #e94560; }
+
+  /* ── Layers visual ── */
+  .layer-stack { margin: 16px 0; }
+  .layer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 4px 0;
+    border: 1px solid #2a2a4e;
+  }
+  .layer-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .layer-name { font-weight: 700; font-size: 0.95em; }
+  .layer-desc { color: #7a7a9a; font-size: 0.85em; }
+
+  /* ── Progress bar ── */
+  .progress-header {
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .prog-step {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.85em; color: #7a7a9a;
+  }
+  .prog-step.active { color: #e94560; font-weight: 700; }
+  .prog-sep { color: #3a3a5a; }
+
+  /* ── Final checklist ── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2a3e;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid #e94560;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  hr.divider { border: none; border-top: 1px solid #2a2a3e; margin: 20px 0; }
+  .highlight { color: #e94560; font-weight: 700; }
+  .green { color: #50ffa0; font-weight: 700; }
+  .blue { color: #50a0ff; font-weight: 700; }
+
+  /* ── Sources ── */
+  .sources {
+    background: #1a1a2e;
+    border: 1px solid #2a2a4e;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 40px;
+  }
+  .sources h3 { color: #7a7a9a; font-size: 0.9em; margin-bottom: 12px; }
+  .sources a { color: #50a0ff; font-size: 0.85em; display: block; margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8em; }
+    .step-header { flex-direction: column; align-items: flex-start; }
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ HERO -->
+<div class="hero">
+  <h1>✡ שבלונת מזמור לתודה</h1>
+  <div class="subtitle">מדריך מלא – מ-Adobe Illustrator עד לייזר xTool P3</div>
+  <div class="tags">
+    <span class="tag">Adobe Illustrator</span>
+    <span class="tag">xTool P3 80W</span>
+    <span class="tag">קרטון</span>
+    <span class="tag">120×80 ס"מ</span>
+    <span class="tag">4 חלקים</span>
+    <span class="tag">פאזל</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════ TOC -->
+<div class="toc">
+  <h2>📋 תוכן עניינים</h2>
+  <ol>
+    <li><a href="#s1">הגדרת מסמך Illustrator</a></li>
+    <li><a href="#s2">יצירת הטקסט – מזמור לתודה</a></li>
+    <li><a href="#s3">גשרים לאותיות סגורות (חובה!)</a></li>
+    <li><a href="#s4">תכנון הפיצול ל-4 חלקים</a></li>
+    <li><a href="#s5">בניית לשוניות הפאזל</a></li>
+    <li><a href="#s6">פיצול לחלקים עם Pathfinder</a></li>
+    <li><a href="#s7">Artboards וייצוא DXF</a></li>
+    <li><a href="#s8">xTool Studio – הגדרות חיתוך</a></li>
+    <li><a href="#s9">סדר חיתוך + טיפים לקרטון</a></li>
+    <li><a href="#s10">רשימת בדיקה סופית</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ OVERVIEW CARDS -->
+<div class="cards" style="margin-bottom:40px">
+  <div class="card">
+    <div class="card-icon">📐</div>
+    <div class="card-title">גודל שבלונה</div>
+    <div class="card-val">1200×800mm</div>
+    <div class="card-sub">120×80 ס"מ</div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🔲</div>
+    <div class="card-title">שטח עבודה P3</div>
+    <div class="card-val">915×458mm</div>
+    <div class="card-sub">מקסימום למעבר אחד</div>
+  </div>
+  <div class="card">
+    <div class="card-icon">🧩</div>
+    <div class="card-title">מספר חלקים</div>
+    <div class="card-val">4 חלקים</div>
+    <div class="card-sub">2 עמודות × 2 שורות</div>
+  </div>
+  <div class="card">
+    <div class="card-icon">📦</div>
+    <div class="card-title">חומר</div>
+    <div class="card-val">קרטון</div>
+    <div class="card-sub">עובי 3–5mm</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 1 -->
+<div class="step" id="s1">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div class="step-title">הגדרת מסמך Adobe Illustrator</div>
+  </div>
+  <div class="step-body">
+
+    <p>לפני הכל – חשוב להגדיר את המסמך נכון. טעות בהגדרות = כל המידות מבולבלות.</p>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📁 יצירת מסמך חדש</h3>
+    <ol class="step-list">
+      <li>פתח Illustrator → <kbd class="kbd">Ctrl+N</kbd> (מסמך חדש)</li>
+      <li>שנה <strong>Units</strong> ל: <span class="highlight">Millimeters</span></li>
+      <li>הכנס Width: <span class="highlight">1200mm</span> | Height: <span class="highlight">800mm</span></li>
+      <li>Color Mode: <span class="highlight">RGB Color</span> (לא CMYK – לייזר לא צריך)</li>
+      <li>לחץ <strong>Create</strong></li>
+    </ol>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">⚙️ Preferences – הגדרות חיוניות</h3>
+    <ol class="step-list">
+      <li><kbd class="kbd">Ctrl+K</kbd> → Preferences → <strong>General</strong></li>
+      <li>Keyboard Increment: <span class="highlight">0.1mm</span> (הזזה מדויקת)</li>
+      <li>פתח <strong>Units</strong> (בתפריט הצדדי) → General: <span class="highlight">Millimeters</span></li>
+      <li>הפעל Smart Guides: <kbd class="kbd">Ctrl+U</kbd> ← חובה לעבודה מדויקת!</li>
+      <li>הפעל Snap to Grid: <strong>View → Snap to Grid</strong></li>
+    </ol>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📚 הגדרת Layers (שכבות)</h3>
+    <p>פתח Layers Panel: <kbd class="kbd">F7</kbd> וצור 4 שכבות:</p>
+
+    <div class="layer-stack">
+      <div class="layer" style="background:#1a1a22">
+        <div class="layer-dot" style="background:#ff4040"></div>
+        <div>
+          <div class="layer-name">CUT_LINES</div>
+          <div class="layer-desc">קווי חיתוך סופיים – Stroke אדום, ללא Fill</div>
+        </div>
+      </div>
+      <div class="layer" style="background:#1a1a22">
+        <div class="layer-dot" style="background:#ffaa00"></div>
+        <div>
+          <div class="layer-name">PUZZLE</div>
+          <div class="layer-desc">לשוניות הפאזל לפני מיזוג</div>
+        </div>
+      </div>
+      <div class="layer" style="background:#1a1a22">
+        <div class="layer-dot" style="background:#4444ff"></div>
+        <div>
+          <div class="layer-name">SPLIT_LINES</div>
+          <div class="layer-desc">קווי פיצול – מחק אחרי שגמרת</div>
+        </div>
+      </div>
+      <div class="layer" style="background:#1a1a22">
+        <div class="layer-dot" style="background:#00cc66"></div>
+        <div>
+          <div class="layer-name">DESIGN</div>
+          <div class="layer-desc">הטקסט ועיצוב השבלונה</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-icon">💡</div>
+      <div><strong>טיפ:</strong> עבוד תמיד על שכבה נעולה (🔒) כשאינך משתמש בה – זה מונע טעויות של לחיצה בטעות.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 2 -->
+<div class="step" id="s2">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div class="step-title">יצירת הטקסט – מזמור לתודה</div>
+  </div>
+  <div class="step-body">
+
+    <p>הטקסט הוא הלב של השבלונה. חשוב לבחור פונט שמתאים לחיתוך – לא כל פונט עובד!</p>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">🔤 בחירת פונט מתאים</h3>
+
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div><strong>אסור:</strong> פונטים דקים / Thin / Light – הקרטון ייקרע! פונטים עם סריפים (קצוות מסולסלים) גם בעייתיים לקרטון.</div>
+    </div>
+
+    <table>
+      <thead><tr><th>פונט</th><th>מתאים?</th><th>סיבה</th></tr></thead>
+      <tbody>
+        <tr><td><strong>David Bold</strong></td><td class="val">✅ מצוין</td><td>עברי, עבה, ברור</td></tr>
+        <tr><td><strong>Arial Hebrew Bold</strong></td><td class="val">✅ טוב</td><td>זמין בכל מחשב</td></tr>
+        <tr><td><strong>Frank Ruhl Libre Bold</strong></td><td class="val">✅ טוב</td><td>בחינם ב-Google Fonts</td></tr>
+        <tr><td>David Regular</td><td style="color:#ff5050">⚠️ סביר</td><td>דק מדי לקרטון</td></tr>
+        <tr><td>Thin / Light כלשהו</td><td style="color:#ff5050">❌ אסור</td><td>קווים דקים ייקרעו</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">✍️ הקלדת הטקסט</h3>
+    <ol class="step-list">
+      <li>בחר שכבה <strong>DESIGN</strong></li>
+      <li>כלי Type Tool: <kbd class="kbd">T</kbd></li>
+      <li>לחץ-וגרור על הקנבס ליצירת Area Type (תיבת טקסט)</li>
+      <li>הקלד את הטקסט של מזמור לתודה</li>
+      <li>בחר הכל → הגדר Font + גודל + Bold</li>
+      <li>פרוס את הטקסט כך שיכסה את כל שטח ה-1200×800mm</li>
+    </ol>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📐 Outline Text – חובה לחיתוך!</h3>
+
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div><strong>צעד קריטי:</strong> לפני כל שינוי נוסף, חייבים להפוך את הטקסט לנתיבים. אחרת הלייזר לא יחתוך!</div>
+    </div>
+
+    <ol class="step-list">
+      <li>בחר את כל הטקסט: <kbd class="kbd">Ctrl+A</kbd></li>
+      <li>שמור עותק גיבוי: <kbd class="kbd">Ctrl+C</kbd> → שכבה נעולה חדשה (לתיקונים עתידיים)</li>
+      <li>Type → <strong>Create Outlines</strong>: <kbd class="kbd">Ctrl+Shift+O</kbd></li>
+      <li>הטקסט הפך לצורות וקטוריות ← <span class="green">מוכן לעריכה</span></li>
+    </ol>
+
+    <div class="visual-box">
+      <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" height="120">
+        <!-- Before -->
+        <rect x="20" y="10" width="200" height="100" rx="8" fill="#1a1a2e" stroke="#2a2a4e"/>
+        <text x="120" y="35" text-anchor="middle" fill="#7a7a9a" font-size="11" font-family="Arial">לפני – Type Object</text>
+        <text x="120" y="72" text-anchor="middle" fill="#a8c8f0" font-size="28" font-family="Arial" font-weight="bold">מזמור</text>
+        <rect x="30" y="55" width="180" height="38" fill="none" stroke="#50a0ff" stroke-width="1.5" stroke-dasharray="4"/>
+        <text x="120" y="108" text-anchor="middle" fill="#50a0ff" font-size="10" font-family="Arial">קו כחול = תיבת טקסט</text>
+
+        <!-- Arrow -->
+        <text x="248" y="65" text-anchor="middle" fill="#e94560" font-size="20">→</text>
+        <text x="248" y="82" text-anchor="middle" fill="#e94560" font-size="9">Ctrl+Shift+O</text>
+
+        <!-- After -->
+        <rect x="280" y="10" width="200" height="100" rx="8" fill="#1a1a2e" stroke="#2a2a4e"/>
+        <text x="380" y="35" text-anchor="middle" fill="#7a7a9a" font-size="11" font-family="Arial">אחרי – Vector Paths</text>
+        <text x="380" y="72" text-anchor="middle" fill="#50ffa0" font-size="28" font-family="Arial" font-weight="bold">מזמור</text>
+        <text x="380" y="108" text-anchor="middle" fill="#50ffa0" font-size="10" font-family="Arial">ירוק = נתיב וקטורי</text>
+      </svg>
+      <div class="visual-caption">לפני ואחרי Create Outlines – הטקסט הפך לצורות ניתנות לחיתוך</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 3 -->
+<div class="step" id="s3">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <div class="step-title">גשרים לאותיות סגורות – הצעד שרוב האנשים שוכחים!</div>
+  </div>
+  <div class="step-body">
+
+    <div class="warn">
+      <div class="warn-icon">🚨</div>
+      <div><strong>בעיה קריטית:</strong> אותיות עם חלל פנימי סגור – הפנים שלהן <strong>תיפול</strong> מהשבלונה אחרי החיתוך! חייבים להוסיף "גשרים" שמחברים את הפנים לחוץ.</div>
+    </div>
+
+    <h3 style="color:#a8c8f0; margin: 16px 0 12px">אילו אותיות בעייתיות?</h3>
+
+    <div class="visual-box">
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" height="180">
+        <!-- Background -->
+        <rect x="0" y="0" width="500" height="180" fill="#0d0d18"/>
+
+        <!-- Title -->
+        <text x="250" y="22" text-anchor="middle" fill="#a8c8f0" font-size="12" font-family="Arial">אותיות עם חלל פנימי – ⚠️ חייבות גשר</text>
+
+        <!-- Letter ס -->
+        <rect x="20" y="35" width="80" height="120" rx="8" fill="#1a1a2e" stroke="#ff5050" stroke-width="1.5"/>
+        <text x="60" y="100" text-anchor="middle" fill="#ff5050" font-size="48" font-family="Arial" font-weight="bold">ס</text>
+        <text x="60" y="148" text-anchor="middle" fill="#ff5050" font-size="11" font-family="Arial">סמך ❌</text>
+
+        <!-- Letter מ -->
+        <rect x="115" y="35" width="80" height="120" rx="8" fill="#1a1a2e" stroke="#ff5050" stroke-width="1.5"/>
+        <text x="155" y="100" text-anchor="middle" fill="#ff5050" font-size="48" font-family="Arial" font-weight="bold">מ</text>
+        <text x="155" y="148" text-anchor="middle" fill="#ff5050" font-size="11" font-family="Arial">מם ❌</text>
+
+        <!-- Letter ם -->
+        <rect x="210" y="35" width="80" height="120" rx="8" fill="#1a1a2e" stroke="#ff5050" stroke-width="1.5"/>
+        <text x="250" y="100" text-anchor="middle" fill="#ff5050" font-size="48" font-family="Arial" font-weight="bold">ם</text>
+        <text x="250" y="148" text-anchor="middle" fill="#ff5050" font-size="11" font-family="Arial">מם סופית ❌</text>
+
+        <!-- Letter פ -->
+        <rect x="305" y="35" width="80" height="120" rx="8" fill="#1a1a2e" stroke="#ffaa00" stroke-width="1.5"/>
+        <text x="345" y="100" text-anchor="middle" fill="#ffaa00" font-size="48" font-family="Arial" font-weight="bold">פ</text>
+        <text x="345" y="148" text-anchor="middle" fill="#ffaa00" font-size="11" font-family="Arial">פא ⚠️</text>
+
+        <!-- Letter ב -->
+        <rect x="400" y="35" width="80" height="120" rx="8" fill="#1a1a2e" stroke="#50ffa0" stroke-width="1.5"/>
+        <text x="440" y="100" text-anchor="middle" fill="#50ffa0" font-size="48" font-family="Arial" font-weight="bold">ר</text>
+        <text x="440" y="148" text-anchor="middle" fill="#50ffa0" font-size="11" font-family="Arial">ריש ✅ בסדר</text>
+      </svg>
+      <div class="visual-caption">אדום = חייב גשר | כתום = מומלץ | ירוק = בסדר</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">🌉 איך מוסיפים גשר – שלב-שלב</h3>
+
+    <div class="visual-box">
+      <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" height="200">
+        <rect x="0" y="0" width="500" height="200" fill="#0d0d18"/>
+
+        <!-- Step 1: Letter before -->
+        <rect x="15" y="20" width="100" height="160" rx="8" fill="#1a1a2e" stroke="#2a2a4e"/>
+        <text x="65" y="14" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">לפני</text>
+        <text x="65" y="120" text-anchor="middle" fill="#e94560" font-size="70" font-family="Arial" font-weight="bold">ס</text>
+        <!-- Inner island falling indicator -->
+        <circle cx="65" cy="100" r="15" fill="none" stroke="#ff5050" stroke-width="1" stroke-dasharray="3"/>
+        <text x="65" y="175" text-anchor="middle" fill="#ff5050" font-size="9" font-family="Arial">הפנים ייפול!</text>
+
+        <!-- Arrow 1 -->
+        <text x="128" y="110" fill="#e94560" font-size="18">→</text>
+
+        <!-- Step 2: Add rectangle bridge -->
+        <rect x="143" y="20" width="100" height="160" rx="8" fill="#1a1a2e" stroke="#2a2a4e"/>
+        <text x="193" y="14" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">הוסף גשר</text>
+        <text x="193" y="120" text-anchor="middle" fill="#e94560" font-size="70" font-family="Arial" font-weight="bold">ס</text>
+        <!-- Bridge rectangle -->
+        <rect x="183" y="88" width="20" height="5" fill="#50ffa0" stroke="#50ffa0"/>
+        <text x="193" y="175" text-anchor="middle" fill="#50ffa0" font-size="9" font-family="Arial">מלבן 2×5mm</text>
+
+        <!-- Arrow 2 -->
+        <text x="256" y="110" fill="#e94560" font-size="18">→</text>
+
+        <!-- Step 3: Pathfinder -->
+        <rect x="271" y="20" width="100" height="160" rx="8" fill="#1a1a2e" stroke="#2a2a4e"/>
+        <text x="321" y="14" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">Pathfinder Unite</text>
+        <text x="321" y="120" text-anchor="middle" fill="#e94560" font-size="70" font-family="Arial" font-weight="bold">ס</text>
+        <!-- Bridge merged indicator -->
+        <text x="321" y="175" text-anchor="middle" fill="#50ffa0" font-size="9" font-family="Arial">גשר מחובר</text>
+
+        <!-- Arrow 3 -->
+        <text x="384" y="110" fill="#e94560" font-size="18">→</text>
+
+        <!-- Step 4: Final result -->
+        <rect x="399" y="20" width="100" height="160" rx="8" fill="#1a1a2e" stroke="#50ffa0" stroke-width="1.5"/>
+        <text x="449" y="14" text-anchor="middle" fill="#50ffa0" font-size="10" font-family="Arial">תוצאה</text>
+        <text x="449" y="120" text-anchor="middle" fill="#50ffa0" font-size="70" font-family="Arial" font-weight="bold">ס</text>
+        <text x="449" y="175" text-anchor="middle" fill="#50ffa0" font-size="9" font-family="Arial">✅ לא ייפול</text>
+      </svg>
+      <div class="visual-caption">תהליך הוספת גשר לאות ס – אותו תהליך לכל אות בעייתית</div>
+    </div>
+
+    <h3 style="color:#a8c8f0; margin: 16px 0 12px">הוראות מדויקות:</h3>
+    <ol class="step-list">
+      <li>בחר כלי <strong>Rectangle Tool</strong>: <kbd class="kbd">M</kbd></li>
+      <li>צייר מלבן רחב <span class="highlight">2mm</span> × גבוה <span class="highlight">5mm</span></li>
+      <li>מקם אותו כך שיחצה את קיר האות (חצי בפנים, חצי בחוץ)</li>
+      <li>בחר <strong>את האות + הגשר</strong> ביחד</li>
+      <li>Pathfinder: <kbd class="kbd">Shift+Ctrl+F9</kbd> → לחץ <strong>Unite</strong></li>
+      <li>חזור על כל האותיות הבעייתיות</li>
+    </ol>
+
+    <div class="tip">
+      <div class="tip-icon">💡</div>
+      <div><strong>טיפ מהיר:</strong> מקם את הגשר בתחתית האות (לא בצד) – זה נראה יותר טבעי ופחות בולט בתוצאה הסופית.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 4 -->
+<div class="step" id="s4">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <div class="step-title">תכנון הפיצול ל-4 חלקים</div>
+  </div>
+  <div class="step-body">
+
+    <p>ה-P3 יכול לחתוך מקסימום <span class="highlight">915×458mm</span> בפעם אחת. השבלונה שלנו היא 1200×800mm, לכן חייבים לפצל.</p>
+
+    <div class="visual-box">
+      <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" height="340">
+        <rect x="0" y="0" width="520" height="340" fill="#0d0d18"/>
+
+        <!-- Main stencil outline -->
+        <rect x="30" y="30" width="460" height="280" rx="6" fill="#1a1a2e" stroke="#e94560" stroke-width="2"/>
+        <text x="260" y="22" text-anchor="middle" fill="#e94560" font-size="12" font-family="Arial">שבלונה מלאה: 1200 × 800 מ"מ</text>
+
+        <!-- Split lines -->
+        <line x1="260" y1="30" x2="260" y2="310" stroke="#ffaa00" stroke-width="2" stroke-dasharray="6,3"/>
+        <line x1="30" y1="170" x2="490" y2="170" stroke="#ffaa00" stroke-width="2" stroke-dasharray="6,3"/>
+
+        <!-- Labels -->
+        <text x="145" y="15" text-anchor="middle" fill="#7a7a9a" font-size="11" font-family="Arial">600mm</text>
+        <text x="375" y="15" text-anchor="middle" fill="#7a7a9a" font-size="11" font-family="Arial">600mm</text>
+        <text x="16" y="105" text-anchor="middle" fill="#7a7a9a" font-size="11" font-family="Arial" transform="rotate(-90 16 105)">400mm</text>
+        <text x="16" y="245" text-anchor="middle" fill="#7a7a9a" font-size="11" font-family="Arial" transform="rotate(-90 16 245)">400mm</text>
+
+        <!-- Part labels -->
+        <text x="145" y="95" text-anchor="middle" fill="#50a0ff" font-size="24" font-family="Arial" font-weight="bold">A</text>
+        <text x="145" y="115" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">600 × 400mm</text>
+
+        <text x="375" y="95" text-anchor="middle" fill="#50a0ff" font-size="24" font-family="Arial" font-weight="bold">B</text>
+        <text x="375" y="115" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">600 × 400mm</text>
+
+        <text x="145" y="235" text-anchor="middle" fill="#50a0ff" font-size="24" font-family="Arial" font-weight="bold">C</text>
+        <text x="145" y="255" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">600 × 400mm</text>
+
+        <text x="375" y="235" text-anchor="middle" fill="#50a0ff" font-size="24" font-family="Arial" font-weight="bold">D</text>
+        <text x="375" y="255" text-anchor="middle" fill="#7a7a9a" font-size="10" font-family="Arial">600 × 400mm</text>
+
+        <!-- P3 work area indicator -->
+        <rect x="30" y="30" width="353" height="176" fill="none" stroke="#50ffa0" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="207" y="318" text-anchor="middle" fill="#50ffa0" font-size="10" font-family="Arial">□ = שטח P3 אחד (915×458mm)</text>
+
+        <!-- Puzzle tab indicators on split lines -->
+        <circle cx="145" cy="170" r="6" fill="#ffaa00" opacity="0.7"/>
+        <circle cx="210" cy="170" r="6" fill="#ffaa00" opacity="0.7"/>
+        <circle cx="310" cy="170" r="6" fill="#ffaa00" opacity="0.7"/>
+        <circle cx="375" cy="170" r="6" fill="#ffaa00" opacity="0.7"/>
+
+        <circle cx="260" cy="90" r="6" fill="#ffaa00" opacity="0.7"/>
+        <circle cx="260" cy="130" r="6" fill="#ffaa00" opacity="0.7"/>
+        <circle cx="260" cy="210" r="6" fill="#ffaa00" opacity="0.7"/>
+        <circle cx="260" cy="250" r="6" fill="#ffaa00" opacity="0.7"/>
+
+        <text x="420" y="175" fill="#ffaa00" font-size="10" font-family="Arial">● = לשוניות פאזל</text>
+      </svg>
+      <div class="visual-caption">תרשים הפיצול – 4 חלקים שווים, כל אחד נכנס ל-P3</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📏 יצירת קווי הפיצול ב-Illustrator</h3>
+
+    <ol class="step-list">
+      <li>בחר שכבה <strong>SPLIT_LINES</strong></li>
+      <li>כלי Line Tool: <kbd class="kbd">\</kbd></li>
+      <li>ציר אנכי – קו מ-X=600mm (מהקצה): לחץ+Shift (לקו ישר)</li>
+      <li>פתח Transform Panel: <kbd class="kbd">Shift+F8</kbd> → הכנס X: <span class="highlight">600</span></li>
+      <li>ציר אופקי – קו נוסף ב-Y: <span class="highlight">400</span></li>
+      <li>וודא שהקווים חוצים את כל הדוקומנט מקצה לקצה</li>
+    </ol>
+
+    <div class="tip">
+      <div class="tip-icon">💡</div>
+      <div><strong>טיפ דיוק:</strong> בחר את קו הפיצול → Transform Panel → הכנס את הערכים בדיוק. אל תסמוך על עין.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 5 -->
+<div class="step" id="s5">
+  <div class="step-header">
+    <div class="step-num">5</div>
+    <div class="step-title">בניית לשוניות הפאזל</div>
+  </div>
+  <div class="step-body">
+
+    <p>הלשוניות מאפשרות לחבר את החלקים בדיוק. לקרטון משתמשים בלשוניות קטנות יותר מאקרילי.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">⭕</div>
+        <div class="card-title">קוטר לשונית</div>
+        <div class="card-val">15mm</div>
+        <div class="card-sub">לקרטון (20mm לעץ/אקרילי)</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📏</div>
+        <div class="card-title">ריווח בין לשוניות</div>
+        <div class="card-val">80mm</div>
+        <div class="card-sub">כל קו פיצול</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <div class="card-title">Kerf compensation</div>
+        <div class="card-val">+0.15mm</div>
+        <div class="card-sub">לשקע Female</div>
+      </div>
+    </div>
+
+    <div class="visual-box">
+      <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" height="220">
+        <rect x="0" y="0" width="500" height="220" fill="#0d0d18"/>
+
+        <!-- Title -->
+        <text x="250" y="18" text-anchor="middle" fill="#a8c8f0" font-size="11" font-family="Arial">בניית לשוניות פאזל – Male (בליטה) ו-Female (שקע)</text>
+
+        <!-- MALE SIDE -->
+        <rect x="20" y="30" width="200" height="80" rx="4" fill="#1a2a2a" stroke="#50ffa0" stroke-width="1.5"/>
+        <text x="120" y="25" text-anchor="middle" fill="#50ffa0" font-size="10" font-family="Arial">צד Male (בליטות)</text>
+
+        <!-- Bumps on male -->
+        <ellipse cx="80" cy="110" rx="15" ry="8" fill="#50ffa0" opacity="0.8"/>
+        <ellipse cx="160" cy="110" rx="15" ry="8" fill="#50ffa0" opacity="0.8"/>
+
+        <!-- Male base -->
+        <rect x="20" y="108" width="200" height="4" fill="#50ffa0" opacity="0.5"/>
+
+        <text x="120" y="135" text-anchor="middle" fill="#50ffa0" font-size="9" font-family="Arial">בליטות עגולות → יכנסו לשקעים</text>
+
+        <!-- FEMALE SIDE -->
+        <rect x="280" y="110" width="200" height="80" rx="4" fill="#1a1a2e" stroke="#e94560" stroke-width="1.5"/>
+        <text x="380" y="105" text-anchor="middle" fill="#e94560" font-size="10" font-family="Arial">צד Female (שקעים)</text>
+
+        <!-- Holes in female -->
+        <ellipse cx="340" cy="110" rx="15.15" ry="8.15" fill="#0d0d18"/>
+        <ellipse cx="420" cy="110" rx="15.15" ry="8.15" fill="#0d0d18"/>
+
+        <!-- Female top line -->
+        <rect x="280" y="108" width="200" height="4" fill="#e94560" opacity="0.5"/>
+
+        <text x="380" y="185" text-anchor="middle" fill="#e94560" font-size="9" font-family="Arial">שקעים → מקבלים את הבליטות</text>
+
+        <!-- Connection arrow -->
+        <text x="250" y="125" text-anchor="middle" fill="#ffaa00" font-size="16" font-family="Arial">⇄</text>
+        <text x="250" y="143" text-anchor="middle" fill="#ffaa00" font-size="9" font-family="Arial">מתחבר!</text>
+
+        <!-- Size label -->
+        <line x1="65" y1="155" x2="95" y2="155" stroke="#7a7a9a" stroke-width="1"/>
+        <text x="80" y="165" text-anchor="middle" fill="#7a7a9a" font-size="9" font-family="Arial">15mm</text>
+      </svg>
+      <div class="visual-caption">Male = בליטות | Female = שקעים | שניהם מאותו עיגול</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">🔨 הוראות בניית לשונית שלב-שלב</h3>
+
+    <ol class="step-list">
+      <li>בחר שכבה <strong>PUZZLE</strong></li>
+      <li><strong>Ellipse Tool</strong> <kbd class="kbd">L</kbd> + <kbd class="kbd">Shift</kbd> → ציר עיגול בדיוק <span class="highlight">15×15mm</span></li>
+      <li>מקם: <strong>Transform Panel</strong> → הכנס Y שווה בדיוק ל-Y של קו הפיצול (עיגול בדיוק על הקו)</li>
+      <li>שכפל: <kbd class="kbd">Alt+Drag</kbd> → העתק עיגול ב-80mm ימינה</li>
+      <li>חזור: <kbd class="kbd">Ctrl+D</kbd> לכל ה-80mm עד קצה הקו</li>
+      <li>בחר כל העיגולים → <strong>Align Panel</strong> → <strong>Horizontal Distribute Spacing</strong></li>
+    </ol>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">✂️ יצירת Male ו-Female</h3>
+
+    <div class="warn">
+      <div class="warn-icon">📌</div>
+      <div><strong>חשוב:</strong> בצע את הפעולות הבאות על כל קו פיצול בנפרד. עשה עותקים (Copy) לפני Pathfinder!</div>
+    </div>
+
+    <table>
+      <thead><tr><th>צד</th><th>פעולה ב-Pathfinder</th><th>תוצאה</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Male (בליטות)</td>
+          <td class="val">Unite</td>
+          <td>עיגולים + קו הופכים לצורה אחת עם בליטות</td>
+        </tr>
+        <tr>
+          <td>Female (שקעים)</td>
+          <td class="val">Minus Front</td>
+          <td>עיגולים נחתכים מהחלק → נוצרים שקעים</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:12px"><strong>Kerf Compensation לשקע:</strong></p>
+    <ol class="step-list">
+      <li>בחר את עיגולי ה-Female (לפני Minus Front)</li>
+      <li><strong>Object → Path → Offset Path</strong></li>
+      <li>Offset: <span class="highlight">+0.15mm</span> → OK</li>
+      <li>עכשיו בצע Minus Front עם העיגולים המוגדלים</li>
+    </ol>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 6 -->
+<div class="step" id="s6">
+  <div class="step-header">
+    <div class="step-num">6</div>
+    <div class="step-title">פיצול לחלקים עם Pathfinder Divide</div>
+  </div>
+  <div class="step-body">
+
+    <p>עכשיו מפרידים את כל הדוקומנט ל-4 חלקים נפרדים. זה הצעד שהופך את העיצוב לקבצי חיתוך.</p>
+
+    <div class="warn">
+      <div class="warn-icon">💾</div>
+      <div><strong>לפני כל פעולת Pathfinder – שמור: <kbd class="kbd">Ctrl+S</kbd></strong> ושמור גיבוי עם <kbd class="kbd">Ctrl+Shift+S</kbd> תחת שם אחר!</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">✅ שיטה מומלצת – Pathfinder Divide:</h3>
+
+    <ol class="step-list">
+      <li>ציר ב-CUT_LINES שכבה 2 קווים: אנכי (X=600) ואופקי (Y=400) – אלה קווי הפיצול</li>
+      <li><kbd class="kbd">Ctrl+A</kbd> – בחר הכל</li>
+      <li>Pathfinder Panel → <strong>Divide</strong> (הריבוע עם הקווים האלכסוניים)</li>
+      <li><kbd class="kbd">Ctrl+Shift+G</kbd> – Ungroup</li>
+      <li>כל חלק עכשיו עצמאי – בחר כל רבע בנפרד והעבר ל-Artboard שלו</li>
+    </ol>
+
+    <div class="tip">
+      <div class="tip-icon">💡</div>
+      <div><strong>שיטה חלופית – Clipping Mask:</strong> צור מלבן 600×400mm → בחר מלבן + צורות → <kbd class="kbd">Ctrl+7</kbd>. עובד אבל לא חותך נתיבים בפועל – xTool Studio עלול להתעלם מה-Clip.</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">🔴 הגדרת קו חיתוך נכון</h3>
+
+    <p>לאחר שכל חלק מבודד, העבר את הצורות לשכבה <strong>CUT_LINES</strong> והגדר:</p>
+
+    <table>
+      <thead><tr><th>הגדרה</th><th>ערך</th><th>למה?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fill</strong></td><td class="val">None</td><td>לייזר חותך לפי קו, לא מילוי</td></tr>
+        <tr><td><strong>Stroke Color</strong></td><td class="val">אדום 255,0,0</td><td>xTool Studio מזהה אדום כחיתוך</td></tr>
+        <tr><td><strong>Stroke Width</strong></td><td class="val">0.01mm</td><td>הכי דק = קו חיתוך מדויק</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info">
+      <div class="info-icon">ℹ️</div>
+      <div><strong>xTool Studio:</strong> בתוכנה תוכל להגדיר כל צבע כ-Cut / Engrave / Score. הצבע האדום הוא קונבנציה נפוצה – תוכל גם לשנות בתוכנה.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 7 -->
+<div class="step" id="s7">
+  <div class="step-header">
+    <div class="step-num">7</div>
+    <div class="step-title">Artboards וייצוא DXF לכל חלק</div>
+  </div>
+  <div class="step-body">
+
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📐 יצירת Artboards</h3>
+    <ol class="step-list">
+      <li>Artboard Tool: <kbd class="kbd">Shift+O</kbd></li>
+      <li><strong>חשוב:</strong> ב-Properties Panel (ימין) → בטל סימון <strong>"Move artwork with Artboard"</strong> – אחרת כל התוכן יזוז עם הארטבורד!</li>
+      <li>Properties Panel → W: <span class="highlight">600mm</span> | H: <span class="highlight">400mm</span> | X: <span class="highlight">0</span> | Y: <span class="highlight">0</span> (חלק A)</li>
+      <li>הוסף ארטבורדים ב-Artboards Panel (לחץ +) ↙ הכנס מידות ב-Artboard Options (לחץ פעמיים):</li>
+    </ol>
+
+    <table>
+      <thead><tr><th>חלק</th><th>X</th><th>Y</th><th>W</th><th>H</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong></td><td class="val">0</td><td class="val">0</td><td class="val">600mm</td><td class="val">400mm</td></tr>
+        <tr><td><strong>B</strong></td><td class="val">600</td><td class="val">0</td><td class="val">600mm</td><td class="val">400mm</td></tr>
+        <tr><td><strong>C</strong></td><td class="val">0</td><td class="val">400</td><td class="val">600mm</td><td class="val">400mm</td></tr>
+        <tr><td><strong>D</strong></td><td class="val">600</td><td class="val">400</td><td class="val">600mm</td><td class="val">400mm</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📤 ייצוא SVG (מומלץ)</h3>
+
+    <ol class="step-list">
+      <li><strong>File → Export → Export As</strong></li>
+      <li>Format: <span class="highlight">SVG (*.SVG)</span></li>
+      <li>✅ סמן: <strong>Use Artboards → All</strong></li>
+      <li>לחץ <strong>Export</strong></li>
+      <li>בחלון SVG Options:
+        <ul style="padding-right:20px; margin-top:6px">
+          <li>Decimal: <span class="highlight">2</span></li>
+          <li>שאר ההגדרות – ברירת מחדל</li>
+        </ul>
+      </li>
+      <li>לחץ <strong>OK</strong> → נוצרים: Part_A.svg, Part_B.svg, Part_C.svg, Part_D.svg</li>
+    </ol>
+
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div><strong>DXF לא מומלץ לייצוא:</strong> תיבת "Use Artboards" לרוב אפורה ב-DXF. SVG עובד בצורה אמינה יותר עם xTool Studio.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 8 -->
+<div class="step" id="s8">
+  <div class="step-header">
+    <div class="step-num">8</div>
+    <div class="step-title">xTool Studio – ייבוא והגדרות חיתוך</div>
+  </div>
+  <div class="step-body">
+
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📥 ייבוא קובץ</h3>
+    <ol class="step-list">
+      <li>פתח xTool Studio → בחר xTool P3</li>
+      <li>לחץ <strong>Import</strong> → בחר Part_A.dxf</li>
+      <li>וודא שהגודל נכון (600×400mm) – אם לא, בדוק Scale בייצוא</li>
+      <li>מקם את הדיזיין על הקנבס</li>
+      <li>לחץ <strong>SkyView Camera</strong> לראות היכן הקרטון</li>
+    </ol>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">⚡ הגדרות חיתוך קרטון – P3 80W</h3>
+
+    <table>
+      <thead><tr><th>פרמטר</th><th>קרטון 3mm</th><th>קרטון 5mm</th></tr></thead>
+      <tbody>
+        <tr><td><strong>עוצמה (Power)</strong></td><td class="val">30–35%</td><td class="val">40–50%</td></tr>
+        <tr><td><strong>מהירות (Speed)</strong></td><td class="val">120–150 mm/s</td><td class="val">80–100 mm/s</td></tr>
+        <tr><td><strong>מעברים (Passes)</strong></td><td class="val">1</td><td class="val">1–2</td></tr>
+        <tr><td><strong>עדשה</strong></td><td class="val">M</td><td class="val">M</td></tr>
+        <tr><td><strong>Air Assist</strong></td><td class="val">✅ פעיל</td><td class="val">✅ פעיל</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <div class="warn-icon">⚠️</div>
+      <div><strong>חובה – Pass בדיקה לפני חיתוך מלא!</strong><br>
+      צייר ריבוע 20×20mm על שארית קרטון → חתוך → בדוק שחתך נקי. רק אז חתוך את הקובץ המלא.</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">🎯 AutoFocus</h3>
+    <ol class="step-list">
+      <li>הנח את הקרטון על שולחן העבודה</li>
+      <li>לחץ <strong>AutoFocus</strong> – P3 מודד מרחק לחומר אוטומטית (LiDAR)</li>
+      <li>וודא שה-Z מוגדר נכון לעובי הקרטון</li>
+    </ol>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 9 -->
+<div class="step" id="s9">
+  <div class="step-header">
+    <div class="step-num">9</div>
+    <div class="step-title">סדר חיתוך + טיפים לקרטון</div>
+  </div>
+  <div class="step-body">
+
+    <h3 style="color:#a8c8f0; margin-bottom:12px">📋 סדר חיתוך מומלץ</h3>
+
+    <div class="visual-box">
+      <svg viewBox="0 0 460 100" xmlns="http://www.w3.org/2000/svg" height="100">
+        <rect x="0" y="0" width="460" height="100" fill="#0d0d18"/>
+
+        <rect x="10" y="20" width="80" height="60" rx="6" fill="#1a1a2e" stroke="#50ffa0" stroke-width="1.5"/>
+        <text x="50" y="47" text-anchor="middle" fill="#50ffa0" font-size="10" font-family="Arial">1. Pass</text>
+        <text x="50" y="62" text-anchor="middle" fill="#50ffa0" font-size="10" font-family="Arial">בדיקה</text>
+
+        <text x="115" y="55" text-anchor="middle" fill="#e94560" font-size="20">→</text>
+
+        <rect x="135" y="20" width="80" height="60" rx="6" fill="#1a1a2e" stroke="#50a0ff" stroke-width="1.5"/>
+        <text x="175" y="47" text-anchor="middle" fill="#50a0ff" font-size="10" font-family="Arial">2. חיתוך</text>
+        <text x="175" y="62" text-anchor="middle" fill="#50a0ff" font-size="10" font-family="Arial">פנימי</text>
+
+        <text x="240" y="55" text-anchor="middle" fill="#e94560" font-size="20">→</text>
+
+        <rect x="260" y="20" width="80" height="60" rx="6" fill="#1a1a2e" stroke="#ffaa00" stroke-width="1.5"/>
+        <text x="300" y="47" text-anchor="middle" fill="#ffaa00" font-size="10" font-family="Arial">3. חיתוך</text>
+        <text x="300" y="62" text-anchor="middle" fill="#ffaa00" font-size="10" font-family="Arial">פאזל</text>
+
+        <text x="365" y="55" text-anchor="middle" fill="#e94560" font-size="20">→</text>
+
+        <rect x="380" y="20" width="80" height="60" rx="6" fill="#1a1a2e" stroke="#e94560" stroke-width="1.5"/>
+        <text x="420" y="47" text-anchor="middle" fill="#e94560" font-size="10" font-family="Arial">4. מסגרת</text>
+        <text x="420" y="62" text-anchor="middle" fill="#e94560" font-size="10" font-family="Arial">חיצונית</text>
+      </svg>
+      <div class="visual-caption">חתוך מפנים לחוץ – כך הקרטון לא זז לפני שסיימת</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">💡 טיפים לקרטון</h3>
+
+    <div class="tip">
+      <div class="tip-icon">📌</div>
+      <div><strong>קבע את הקרטון!</strong> השתמש בסיכות או טייפ בשוליים – קרטון זז בקלות מרוח האוויר של Air Assist.</div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-icon">🌬️</div>
+      <div><strong>Air Assist:</strong> השתמש בעוצמת ביניים – חזק מדי יכול להזיז את הקרטון.</div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-icon">🔥</div>
+      <div><strong>שריפה בקצוות:</strong> אם יש חריכה מוגזמת – העלה מהירות ב-20% והורד עוצמה ב-5%.</div>
+    </div>
+
+    <div class="warn">
+      <div class="warn-icon">🚭</div>
+      <div><strong>עשן:</strong> ודא שמערכת ה-Smoke Extraction של P3 פעילה! קרטון מייצר הרבה עשן.</div>
+    </div>
+
+    <hr class="divider">
+    <h3 style="color:#a8c8f0; margin-bottom:12px">🧩 הרכבת החלקים</h3>
+    <ol class="step-list">
+      <li>חתוך חלק A קודם → בדוק שהלשוניות יצאו נכון</li>
+      <li>חתוך חלק B → בדוק שהלשוניות מתחברות ל-A</li>
+      <li>חתוך C ו-D</li>
+      <li>חבר: A+B (ציר אנכי) → C+D → אחד על השני (ציר אופקי)</li>
+    </ol>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STEP 10 -->
+<div class="step" id="s10">
+  <div class="step-header">
+    <div class="step-num">✅</div>
+    <div class="step-title">רשימת בדיקה לפני חיתוך</div>
+  </div>
+  <div class="step-body">
+
+    <ul class="checklist">
+      <li><div class="check-box"></div> Units מוגדר ל-Millimeters ב-Illustrator</li>
+      <li><div class="check-box"></div> טקסט הופך ל-Outlines (Ctrl+Shift+O)</li>
+      <li><div class="check-box"></div> גשרים הוספו לאותיות: ס, מ, ם, פ</li>
+      <li><div class="check-box"></div> קווי פיצול ב-X=600, Y=400 מדויקים</li>
+      <li><div class="check-box"></div> לשוניות פאזל 15mm, ריווח 80mm</li>
+      <li><div class="check-box"></div> Female Offset Path +0.15mm</li>
+      <li><div class="check-box"></div> CUT_LINES: Fill=None, Stroke=Red 255,0,0, Width=0.01mm</li>
+      <li><div class="check-box"></div> DXF מיוצא 4 קבצים נפרדים, Scale 1:1</li>
+      <li><div class="check-box"></div> Pass בדיקה על שארית קרטון</li>
+      <li><div class="check-box"></div> AutoFocus הופעל ב-xTool Studio</li>
+      <li><div class="check-box"></div> Smoke Extraction פעיל</li>
+      <li><div class="check-box"></div> קרטון מקובע על שולחן העבודה</li>
+    </ul>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SOURCES -->
+<div class="sources">
+  <h3>מקורות מידע</h3>
+  <a href="https://sendcutsend.com/blog/designing-for-laser-cutting-in-illustrator/">SendCutSend – Designing for Laser Cutting in Illustrator</a>
+  <a href="https://makezine.com/projects/laser-cutters-101-make-stencil-vector-art/">Makezine – Laser Cut Stencil from Vector Art</a>
+  <a href="https://www.xtool.com/blogs/xtool-academy/laser-cut-cardboard">xTool Academy – Laser Cut Cardboard</a>
+  <a href="https://support.xtool.com/article/2553">xTool P3 Support Center</a>
+  <a href="https://sendcutsend.com/blog/preparing-your-text-for-laser-cutting-in-illustrator/">SendCutSend – Preparing Text for Laser Cutting</a>
+  <a href="https://scientiffic.medium.com/stencilfy-creating-laser-cutter-friendly-type-b7b8ef1831ec">Medium – Creating Laser-Cutter-Friendly Type</a>
+</div>
+
+<div style="text-align:center; padding:40px; color:#3a3a5a; font-size:0.85em">
+  נוצר עבור עלי | xTool P3 80W | Adobe Illustrator | 2026
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>xTool P3 – מטריצת Dry Moly Lube | נירוסטה</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0d0d; color: #eee; }
+
+.header { background: #161616; border-bottom: 1px solid #2a2a2a; padding: 16px 24px; text-align: center; }
+.header h1 { font-size: 20px; color: #fff; }
+.header p  { font-size: 12px; color: #666; margin-top: 4px; }
+
+.panel { padding: 20px 24px 40px; max-width: 900px; margin: 0 auto; }
+
+.params-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
+  padding: 12px 16px; margin-bottom: 10px;
+}
+.param span   { color: #888; font-size: 12px; }
+.param strong { color: #4fc3f7; font-size: 13px; }
+.param.hi strong { color: #a5d6a7; font-size: 14px; }
+
+.btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+button { padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold; }
+button:hover { opacity: .82; }
+.btn-r { background: #c62828; color: #fff; }
+.btn-b { background: #1565c0; color: #fff; }
+
+.tbl-wrap { overflow-x: auto; }
+table.mx { border-collapse: collapse; margin: 0 auto; font-size: 11px; }
+table.mx th {
+  background: #1a1a1a; color: #aaa; padding: 6px 10px;
+  text-align: center; font-weight: 600; font-size: 11px; white-space: nowrap;
+}
+table.mx th.spd { color: #e57373; }
+table.mx th.pwr { color: #a5d6a7; }
+table.mx td {
+  width: 80px; height: 65px; border: 1px solid #111;
+  text-align: center; vertical-align: middle; cursor: pointer;
+  transition: transform .15s;
+}
+table.mx td:hover { transform: scale(1.12); z-index: 10; outline: 2px solid #fff; }
+table.mx td .cc {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 100%; gap: 2px; padding: 4px;
+}
+.cn { font-size: 10.5px; font-weight: bold; line-height: 1.2; }
+.cp { font-size: 8px; opacity: .7; }
+
+.note {
+  margin-top: 20px; background: #1a1200; border-right: 3px solid #f9a825;
+  border-radius: 4px; padding: 10px 14px; font-size: 12px; color: #bbb; line-height: 1.8;
+}
+.note strong { color: #f9a825; }
+
+.steps {
+  margin-top: 14px; background: #0d1a0d; border-right: 3px solid #2e7d32;
+  border-radius: 4px; padding: 10px 14px; font-size: 12px; color: #bbb; line-height: 2;
+}
+.steps strong { color: #a5d6a7; }
+
+#tip {
+  position: fixed; background: #1e1e1e; border: 1px solid #444;
+  border-radius: 8px; padding: 12px 15px; font-size: 12px;
+  pointer-events: none; z-index: 999; display: none; line-height: 1.9; min-width: 200px;
+}
+#tip strong { color: #a5d6a7; font-size: 13px; display: block; margin-bottom: 4px; }
+#tip .tr { display: flex; justify-content: space-between; gap: 16px; }
+#tip .tk { color: #888; }
+#tip .tv { color: #fff; font-weight: bold; }
+
+@media print {
+  body { background: #fff; color: #000; }
+  .btns, #tip { display: none !important; }
+  table.mx th { background: #f0f0f0; color: #333; }
+  .note, .steps { background: #fffde7; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>xTool P3 — מטריצת Dry Moly Lube</h1>
+  <p>נירוסטה | ציפוי מוליבדן | LPC = 100 | Passes = 1</p>
+</div>
+
+<div class="panel">
+
+  <div class="params-bar">
+    <div class="param hi"><span>ציפוי </span><strong>Dry Moly Lube</strong></div>
+    <div class="param hi"><span>LPC </span><strong>100</strong></div>
+    <div class="param"><span>Passes </span><strong>1</strong></div>
+    <div class="param"><span>חומר </span><strong>נירוסטה</strong></div>
+  </div>
+
+  <div class="btns">
+    <button class="btn-r" onclick="exportSVG()">⬇ ייצא SVG ללייזר</button>
+    <button class="btn-b" onclick="window.print()">🖨 הדפס</button>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="mx" id="mx-table"></table>
+  </div>
+
+  <div class="note">
+    <strong>שיטת העבודה:</strong><br>
+    כל <strong>עמודה</strong> = Layer נפרד עם מהירות שונה · כל <strong>שורה</strong> = עוצמה שונה<br>
+    <strong>גודל תא:</strong> 10×10 מ"מ · שטח כולל: ~70×50 מ"מ<br>
+    חרוט → שטוף → בחר את התא הכהה והחד ביותר ← זה ה-sweet spot
+  </div>
+
+  <div class="steps">
+    <strong>תהליך לפני חריטה:</strong><br>
+    1. נקה נירוסטה עם אלכוהול<br>
+    2. רסס Dry Moly Lube – שכבה <strong>דקה ואחידה</strong><br>
+    3. המתן 2-3 דקות עד ייבוש מלא<br>
+    4. חרוט את המטריצה<br>
+    5. שטוף עודפים עם מים + ספוג רך<br>
+    6. רשום את ה-Power% + Speed של התא הטוב ביותר
+  </div>
+
+</div>
+
+<div id="tip"></div>
+
+<script>
+const SPEEDS = [100, 150, 200, 250, 300, 350, 400];
+const POWERS = [100, 90, 80, 70, 60]; // top→bottom
+
+function getCell(pwr, spd) {
+  // energy per mm
+  const e = (pwr / spd) * 100;
+
+  if (e < 18)  return ['חלש מדי',    '#181818', '#555'];
+  if (e < 25)  return ['קלוש',        '#2a2a2a', '#777'];
+  if (e < 35)  return ['בינוני',      '#3a3a3a', '#aaa'];
+  if (e < 50)  return ['טוב',         '#1a1a1a', '#ddd'];
+  if (e < 70)  return ['מצוין',       '#0a0a0a', '#fff'];
+  if (e < 95)  return ['כהה מאוד',   '#111',    '#fff'];
+               return ['שרוף',        '#3b1f00', '#f9a825'];
+}
+
+function buildMatrix() {
+  const t = document.getElementById('mx-table');
+  const thead = t.createTHead();
+  const hr = thead.insertRow();
+
+  let th = document.createElement('th');
+  th.innerHTML = '<div style="font-size:10px;line-height:1.5">עוצמה %<br><span style="color:#e57373">מהירות →</span></div>';
+  th.style.minWidth = '70px';
+  hr.appendChild(th);
+
+  SPEEDS.forEach(s => {
+    th = document.createElement('th');
+    th.className = 'spd';
+    th.textContent = s + ' mm/s';
+    hr.appendChild(th);
+  });
+
+  const tb = t.createTBody();
+  POWERS.forEach(pwr => {
+    const row = tb.insertRow();
+    const fth = document.createElement('th');
+    fth.className = 'pwr';
+    fth.textContent = pwr + '%';
+    row.appendChild(fth);
+
+    SPEEDS.forEach(spd => {
+      const [name, bg, fg] = getCell(pwr, spd);
+      const td = row.insertCell();
+      td.style.background = bg;
+      td.dataset.pwr = pwr; td.dataset.spd = spd; td.dataset.name = name;
+      td.innerHTML = `<div class="cc" style="color:${fg}">
+        <div class="cn">${name}</div>
+        <div class="cp">${pwr}% · ${spd}</div>
+      </div>`;
+      td.addEventListener('mouseenter', showTip);
+      td.addEventListener('mouseleave', hideTip);
+      td.addEventListener('mousemove',  moveTip);
+    });
+  });
+}
+
+const tipEl = document.getElementById('tip');
+function showTip(e) {
+  const d = e.currentTarget.dataset;
+  tipEl.innerHTML = `<strong>${d.name}</strong>
+    <div class="tr"><span class="tk">עוצמה</span><span class="tv">${d.pwr}%</span></div>
+    <div class="tr"><span class="tk">מהירות</span><span class="tv">${d.spd} mm/s</span></div>
+    <div class="tr"><span class="tk">LPC</span><span class="tv">100</span></div>
+    <div class="tr"><span class="tk">Passes</span><span class="tv">1</span></div>`;
+  tipEl.style.display = 'block'; moveTip(e);
+}
+function moveTip(e) {
+  tipEl.style.left = (e.clientX + 16) + 'px';
+  tipEl.style.top  = (e.clientY - 8)  + 'px';
+}
+function hideTip() { tipEl.style.display = 'none'; }
+
+function exportSVG() {
+  const CELL = 18, GAP = 1, STEP = CELL + GAP;
+  const LM = 20, TM = 38;
+  const W = LM + SPEEDS.length * STEP + 10;
+  const H = TM + POWERS.length * STEP + 20;
+
+  let s = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="white"/>
+<text x="${W/2}" y="9" text-anchor="middle" fill="black" font-size="5" font-family="Arial" font-weight="bold">xTool P3 | Dry Moly Lube | Stainless | LPC=100 | Pass=1</text>
+<text x="${W/2}" y="16" text-anchor="middle" fill="#555" font-size="3.8" font-family="Arial">Speed cols (mm/s) | Power rows (%)</text>
+`;
+
+  SPEEDS.forEach((spd, ci) => {
+    s += `<text x="${LM + ci*STEP + CELL/2}" y="${TM-4}" text-anchor="middle" fill="#c62828" font-size="3.8" font-family="Arial" font-weight="bold">${spd}</text>\n`;
+  });
+
+  POWERS.forEach((pwr, ri) => {
+    s += `<text x="${LM-2}" y="${TM + ri*STEP + CELL/2 + 1.5}" text-anchor="end" fill="#2e7d32" font-size="4" font-family="Arial" font-weight="bold">${pwr}%</text>\n`;
+    SPEEDS.forEach((spd, ci) => {
+      const x = LM + ci*STEP, y = TM + ri*STEP;
+      s += `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" fill="white" stroke="#999" stroke-width="0.3"/>\n`;
+      s += `<text x="${x+CELL/2}" y="${y+CELL/2+1}" text-anchor="middle" fill="#333" font-size="3" font-family="Arial">${pwr}·${spd}</text>\n`;
+    });
+  });
+
+  s += `</svg>`;
+
+  const blob = new Blob([s], {type: 'image/svg+xml'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'p3-moly-matrix.svg';
+  a.click();
+}
+
+buildMatrix();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "app": {
+    "title": "PixelMuse",
+    "tagline": "עורך תמונות מבוסס בינה מלאכותית"
+  },
+  "toolbar": {
+    "privacy": "פרטיות",
+    "quality": "איכות",
+    "auto": "אוטומטי",
+    "mode": "מצב",
+    "language": "שפה",
+    "settings": "הגדרות"
+  },
+  "library": {
+    "title": "פרויקטים",
+    "newProject": "פרויקט חדש",
+    "noProjects": "אין פרויקטים עדיין",
+    "dropHint": "גרור תמונה להתחלה",
+    "untitled": "ללא שם"
+  },
+  "canvas": {
+    "fitWindow": "התאם לחלון",
+    "zoom": "זום",
+    "dropImage": "גרור תמונה לכאן או",
+    "openFile": "פתח קובץ תמונה",
+    "noImage": "לא נטענה תמונה",
+    "version": "גרסה"
+  },
+  "chat": {
+    "placeholder": "תאר מה אתה רוצה לעשות...",
+    "send": "שלח",
+    "addApiKey": "הוסף מפתח API להתחיל לערוך",
+    "addApiKeyHint": "עבור להגדרות והוסף את מפתח Gemini שלך.",
+    "provider": "ספק",
+    "latency": "{{ms}}ms",
+    "cancel": "בטל",
+    "thinking": "חושב...",
+    "error": "משהו השתבש. נסה שוב.",
+    "noImage": "טען תמונה תחילה."
+  },
+  "timeline": {
+    "title": "היסטוריה",
+    "root": "מקורי",
+    "current": "נוכחי",
+    "branch": "ענף"
+  },
+  "settings": {
+    "title": "הגדרות",
+    "general": "כללי",
+    "apiKeys": "מפתחות API",
+    "privacy": "פרטיות",
+    "geminiKey": "מפתח Gemini API",
+    "replicateKey": "אסימון Replicate API",
+    "openaiKey": "מפתח OpenAI API",
+    "keyPlaceholder": "הדבק את המפתח שלך כאן...",
+    "save": "שמור",
+    "saved": "נשמר!",
+    "routingMode": "מצב ניתוב",
+    "privacyMode": "פרטיות (מקומי בלבד)",
+    "qualityMode": "איכות (ענן)",
+    "autoMode": "אוטומטי (ניתוב חכם)",
+    "wipeData": "מחק את כל הנתונים המקומיים",
+    "wipeConfirm": "פעולה זו תמחק את כל הפרויקטים והגרסאות. האם אתה בטוח?",
+    "wipeConfirmYes": "כן, מחק הכל",
+    "wipeConfirmNo": "בטל",
+    "telemetry": "טלמטריה אנונימית",
+    "telemetryHint": "כבוי כברירת מחדל. לא נשלחות תמונות לעולם."
+  },
+  "firstRun": {
+    "title": "ברוכים הבאים ל-PixelMuse",
+    "subtitle": "עריכת תמונות מבוססת בינה מלאכותית, בדרך שלך",
+    "privacyTitle": "הפרטיות שלך קודמת",
+    "privacyBody": "במצב פרטיות, התמונות שלך לא עוזבות את המחשב שלך — עריכות מתבצעות על ה-GPU המקומי שלך.\n\nבמצב איכות, תמונות נשלחות ל-Gemini לתוצאות הטובות ביותר. אתה שולט באיזה מצב פעיל בכל עת.",
+    "getStarted": "בוא נתחיל"
+  },
+  "export": {
+    "title": "ייצוא",
+    "format": "פורמט",
+    "resolution": "רזולוציה",
+    "original": "מקורי",
+    "export": "ייצא",
+    "exporting": "מייצא..."
+  },
+  "brush": {
+    "title": "מברשת קסם",
+    "size": "גודל מברשת",
+    "clear": "נקה",
+    "apply": "החל על הבחירה",
+    "hint": "צבע על האזור שברצונך לערוך"
+  },
+  "character": {
+    "title": "נעילת דמות",
+    "save": "שמור דמות",
+    "hint": "בחר פנים לנעילת זהותן בין עריכות",
+    "locked": "דמות נעולה",
+    "clear": "שחרר נעילה"
+  }
+}
